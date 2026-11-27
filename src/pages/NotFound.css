@@ -1,0 +1,153 @@
+/* From Uiverse.io by preet_7613 */
+/* Buźka ze strony 404 (src/pages/NotFound.tsx). Kreski mają kolor currentColor,
+   ustawiany klasą Tailwinda na kontenerze: oryginalny #1a1a1a zlewałby się
+   z ciemnym tłem podstron. */
+
+.not-found-face {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Wysokość to puste miejsce nad i pod buźką. 500 px z oryginału jest górną
+     granicą; na niskich ekranach maleje (wysokość okna minus nagłówek,
+     odstępy i przyciski), żeby przyciski zmieściły się nad zagięciem.
+     Telefon: 104 + 64 + 108 (przyciski jeden pod drugim) = 276.
+     Od 640 px: 120 + 64 + 48 (przyciski obok siebie) = 232, plus 4 px zapasu. */
+  height: clamp(240px, calc(100vh - 276px), 360px);
+  height: clamp(240px, calc(100dvh - 276px), 360px);
+}
+
+@media (min-width: 640px) {
+  .not-found-face {
+    height: clamp(280px, calc(100vh - 236px), 500px);
+    height: clamp(280px, calc(100dvh - 236px), 500px);
+  }
+}
+
+.not-found-face .face {
+  width: 200px;
+}
+
+.not-found-face .face__eyes,
+.not-found-face .face__eye-lid,
+.not-found-face .face__mouth-left,
+.not-found-face .face__mouth-right,
+.not-found-face .face__nose,
+.not-found-face .face__pupil {
+  animation: eyes 1s 0.3s forwards;
+}
+
+.not-found-face .face__eye-lid,
+.not-found-face .face__pupil {
+  animation-duration: 4s;
+  animation-delay: 1.3s;
+  animation-iteration-count: infinite;
+}
+
+.not-found-face .face__eye-lid {
+  animation-name: eye-lid;
+}
+.not-found-face .face__mouth-left {
+  animation-name: mouth-left;
+}
+.not-found-face .face__mouth-right {
+  animation-name: mouth-right;
+}
+.not-found-face .face__nose {
+  animation-name: nose;
+}
+.not-found-face .face__pupil {
+  animation-name: pupil;
+}
+
+@keyframes eye-lid {
+  0%,
+  40%,
+  45%,
+  100% {
+    transform: translateY(0);
+  }
+  42.5% {
+    transform: translateY(17.5px);
+  }
+}
+
+@keyframes eyes {
+  from {
+    transform: translateY(112.5px);
+  }
+  to {
+    transform: translateY(15px);
+  }
+}
+
+@keyframes pupil {
+  0%,
+  37.5%,
+  40%,
+  45%,
+  87.5%,
+  100% {
+    stroke-dashoffset: 0;
+    transform: translate(0, 0);
+  }
+  12.5%,
+  25%,
+  62.5%,
+  75% {
+    transform: translate(-35px, 0);
+  }
+  42.5% {
+    stroke-dashoffset: 35;
+    transform: translate(0, 17.5px);
+  }
+}
+
+@keyframes mouth-left {
+  from,
+  50% {
+    stroke-dashoffset: -102;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes mouth-right {
+  from,
+  50% {
+    stroke-dashoffset: 102;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes nose {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(0, 22.5px);
+  }
+}
+
+/* Ustawienie „ogranicz animacje" w systemie: buźka stoi narysowana w całości,
+   w stanie końcowym animacji wejściowej, i nie mruga. */
+@media (prefers-reduced-motion: reduce) {
+  .not-found-face .face__eyes,
+  .not-found-face .face__eye-lid,
+  .not-found-face .face__mouth-left,
+  .not-found-face .face__mouth-right,
+  .not-found-face .face__nose,
+  .not-found-face .face__pupil {
+    animation: none;
+  }
+
+  .not-found-face .face__eyes {
+    transform: translateY(15px);
+  }
+
+  .not-found-face .face__nose {
+    transform: translateY(22.5px);
+  }
+}

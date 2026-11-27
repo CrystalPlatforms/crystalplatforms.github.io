@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <title>Page not found | Crystal Studio</title>
+    <script>
+      // GitHub Pages zwraca ten plik (z kodem 404) dla każdego nieistniejącego
+      // adresu bez hasha, np. crystal-studio.dev/nie-ma. Aplikacja żyje pod
+      // /#/..., więc przenosimy odwiedzającego na jej stronę 404.
+      location.replace('/#/404')
+    </script>
+    <style>
+      /* Zostaje widoczne tylko bez JavaScriptu. */
+      html {
+        color-scheme: dark;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        background: #111827;
+        color: #e0e7ff;
+        font-family: system-ui, sans-serif;
+        text-align: center;
+      }
+      a {
+        color: #a5b4fc;
+      }
+    </style>
+  </head>
+  <body>
+    <p>This page doesn't exist. <a href="/">Back to Crystal Studio</a></p>
+  </body>
+</html>

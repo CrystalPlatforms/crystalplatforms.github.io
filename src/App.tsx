@@ -20,6 +20,7 @@ import { Terms } from './pages/Terms'
 import { GameGuide } from './pages/GameGuide'
 import { FAQ } from './pages/FAQ'
 import { Contact } from './pages/Contact'
+import { NotFound } from './pages/NotFound'
 
 function HomePage() {
   return (
@@ -74,6 +75,8 @@ function Shell() {
         <Route path="/game-guide" element={<GameGuide />} />
         <Route path="/faq" element={<FAQ />} />
         <Route path="/contact" element={<Contact />} />
+        {/* Catch-all: każda nieznana trasa trafia na stronę 404. */}
+        <Route path="*" element={<NotFound />} />
       </Routes>
       {!isGameRoute && <Footer />}
     </div>

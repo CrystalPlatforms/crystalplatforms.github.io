@@ -19,7 +19,7 @@ Menedżer pakietów: **yarn (classic 1.22.22)** — `yarn.lock` jest źródłem 
 ## Architektura
 
 ### Routing — HashRouter (ważne)
-`src/App.tsx` używa `HashRouter` z `react-router`. Wszystkie linki wewnętrzne działają przez `#/ścieżka`, co jest wymagane dla statycznego hostingu na GitHub Pages (brak serwerowego rewrite'u). `ScrollToTop` resetuje pozycję przy zmianie trasy. Stare ścieżki `/games` i `/apps` przekierowują (`<Navigate>`) na `/products`.
+`src/App.tsx` używa `HashRouter` z `react-router`. Wszystkie linki wewnętrzne działają przez `#/ścieżka`, co jest wymagane dla statycznego hostingu na GitHub Pages (brak serwerowego rewrite'u). `ScrollToTop` resetuje pozycję przy zmianie trasy. Stare ścieżki `/games` i `/apps` przekierowują (`<Navigate>`) na `/products`. Nieznaną trasę łapie catch-all `path="*"` → `NotFound` (`src/pages/NotFound.tsx`). Zła ścieżka **bez** hasha (np. `/nie-ma`) nie dociera do aplikacji: GitHub Pages serwuje wtedy `public/404.html`, który przenosi na `/#/404` (ten scenariusz w pełni zadziała dopiero po deployu na GitHub Pages).
 
 Strona główna (`/`) składa się z sekcji: `HeroSection` → `FeaturesSection` → `ProductsShowcase` → `SocialProofSection` → `GoodBuySection`. Poszczególne produkty to osobne strony w `src/pages/` (np. `Exsize`, `Wspolniak`, `AdmCli`, `Umux`).
 
