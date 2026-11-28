@@ -94,7 +94,7 @@ describe('Dependencies guard — porównywanie wersji', () => {
   })
 })
 
-// Linie major z znanym podatństwem (issue #90) i ich pierwsza naprawiona wersja.
+// Linie major z znanym podatństwem (issue #90, #93) i ich pierwsza naprawiona wersja.
 const PATCHED = [
   // GHSA-5p4m-2wfm-xmqj, GHSA-2883-xcg3-v3hh
   { name: 'js-yaml', line: 4, patched: '4.3.2' },
@@ -113,6 +113,9 @@ const PATCHED = [
   // GHSA-587h-7wmj-h5pm i 4 kolejne (dwie linie major)
   { name: 'vite', line: 6, patched: '6.4.4' },
   { name: 'vite', line: 8, patched: '8.1.6' },
+  // GHSA-g3hv-75wg-m249 (issue #93): podatne >= 7.0.0, < 11.0.1, więc w linii 10
+  // nie ma wersji naprawionej. Każda kopia minimatch 10.x w lockfile to regresja.
+  { name: 'minimatch', line: 10, patched: '11.0.1' },
 ]
 
 for (const { name, line, patched } of PATCHED) {
