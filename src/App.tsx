@@ -14,6 +14,7 @@ import { Wspolniak } from './pages/Wspolniak'
 import { AdmCli } from './pages/AdmCli'
 import { Umux } from './pages/Umux'
 import { Klepai } from './pages/Klepai'
+import { Creu } from './pages/Creu'
 import { About } from './pages/About'
 import { Privacy } from './pages/Privacy'
 import { Terms } from './pages/Terms'
@@ -69,6 +70,7 @@ function Shell() {
         <Route path="/products/adm-cli" element={<AdmCli />} />
         <Route path="/products/umux" element={<Umux />} />
         <Route path="/products/klepai" element={<Klepai />} />
+        <Route path="/products/creu" element={<Creu />} />
         <Route path="/about" element={<About />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />

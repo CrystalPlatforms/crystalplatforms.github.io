@@ -57,6 +57,14 @@ const apps: Product[] = [
     openLink: "https://github.com/CrystalPlatforms/klepai",
     websiteLink: "https://klepai.pages.dev",
   },
+  {
+    title: "Creu",
+    imageUrl: "/images/creu-preview.png",
+    description: "React component library in a light neumorphic style: 126 components, dark and light themes built in, zero runtime dependencies. Every component has a live demo in the docs. In development, fully open-source.",
+    link: "/products/creu",
+    openLink: "https://github.com/CrystalPlatforms/creudocs",
+    websiteLink: "https://creu.pages.dev",
+  },
 ]
 
 const games: Product[] = [
