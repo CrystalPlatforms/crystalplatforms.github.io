@@ -4,11 +4,13 @@ import { join } from 'node:path'
 import content from '../public/content.json'
 import pkg from '../package.json'
 
-// Rebrand guard — Faza 1: ujednolicenie displayowej nazwy marki na „Crystal Studio"
-// i przełączenie domeny na crystal-studio.dev. Testy chronią przed regresją rebrandu.
+// Rebrand guard — Faza 1: ujednolicenie displayowej nazwy marki (pierwotnie
+// „Crystal Studio", decyzją ownera z 2026-12-14 zmieniona na „CrystalPlatforms"
+// — przy okazji redesignu Creu, issues #98/#99) i przełączenie domeny na
+// crystal-studio.dev. Testy chronią przed regresją rebrandu.
 
 // Łapie STARE warianty nazwy: „CrystalGames" (bez spacji) oraz „Crystal Games Studio".
-// Celowo NIE łapie poprawnej nazwy „Crystal Studio" (brak słowa Game(s)).
+// Celowo NIE łapie poprawnej nazwy „CrystalPlatforms" (brak słowa Game(s)).
 const OLD_NAME = /CrystalGames|Crystal\s+Games?\s+Studio/i
 
 // Łapie tylko DISPLAYOWĄ starą nazwę (ze spacją przed "Studio"). Celowo NIE łapie
@@ -32,30 +34,30 @@ const rootFiles = ['public/content.json', 'index.html']
 const srcFiles = walk('src').filter((file) => /\.(t|j)sx?$/.test(file))
 const allSourceFiles = [...rootFiles, ...srcFiles]
 
-describe('Rebrand guard — Crystal Studio (Faza 1)', () => {
+describe('Rebrand guard — CrystalPlatforms (Faza 1)', () => {
   describe('footer copyright', () => {
-    it('uses the unified display name "Crystal Studio."', () => {
-      expect(content.footer.copyright).toBe('Crystal Studio.')
+    it('uses the unified display name "CrystalPlatforms."', () => {
+      expect(content.footer.copyright).toBe('CrystalPlatforms.')
     })
   })
 
   describe('display name across content.json', () => {
-    it('header brand text is "Crystal Studio"', () => {
-      expect(content.header.text).toBe('Crystal Studio')
+    it('header brand text is "CrystalPlatforms"', () => {
+      expect(content.header.text).toBe('CrystalPlatforms')
     })
 
-    it('hero headline is split into two lines: "Welcome to" / "Crystal Studio"', () => {
+    it('hero headline is split into two lines: "Welcome to" / "CrystalPlatforms"', () => {
       expect(content.hero.headline).toBe('Welcome to')
-      expect(content.hero.headlineAccent).toBe('Crystal Studio')
+      expect(content.hero.headlineAccent).toBe('CrystalPlatforms')
     })
 
-    it('goodBuy quote uses "Crystal Studio"', () => {
+    it('goodBuy quote uses "CrystalPlatforms"', () => {
       expect(content.goodBuy.quote.text).toBe(
-        'Crystal Studio brings innovation and fun together in every product!'
+        'CrystalPlatforms brings innovation and fun together in every product!'
       )
     })
 
-    it('mentions the studio in FAQ only as "Crystal Studio" (never old variants)', () => {
+    it('mentions the studio in FAQ only as "CrystalPlatforms" (never old variants)', () => {
       const faqTexts: string[] = []
       for (const category of content.faq.categories) {
         for (const item of category.items) {
@@ -68,8 +70,8 @@ describe('Rebrand guard — Crystal Studio (Faza 1)', () => {
   })
 
   describe('browser tab title (index.html)', () => {
-    it('tab title is "Crystal Studio"', () => {
-      expect(readFile('index.html')).toContain('<title>Crystal Studio</title>')
+    it('tab title is "CrystalPlatforms"', () => {
+      expect(readFile('index.html')).toContain('<title>CrystalPlatforms</title>')
     })
   })
 
@@ -84,10 +86,10 @@ describe('Rebrand guard — Crystal Studio (Faza 1)', () => {
   })
 
   describe('header brand (Header.tsx)', () => {
-    it('displays "Crystal Studio" as the hardcoded brand name', () => {
+    it('displays "CrystalPlatforms" as the hardcoded brand name', () => {
       const header = readFile('src/components/layout/Header.tsx')
       // display name present
-      expect(header).toContain('Crystal Studio')
+      expect(header).toContain('CrystalPlatforms')
       // old display variant gone (note the space: "CrystalGames Studio", not the
       // GitHub URL "CrystalGamesStudio" which intentionally stays — Phase 3)
       expect(header).not.toContain('CrystalGames Studio')
@@ -95,15 +97,15 @@ describe('Rebrand guard — Crystal Studio (Faza 1)', () => {
   })
 
   describe('legal/about pages', () => {
-    it('About.tsx uses "Crystal Studio" (no old display name)', () => {
+    it('About.tsx uses "CrystalPlatforms" (no old display name)', () => {
       const about = readFile('src/pages/About.tsx')
-      expect(about).toContain('Crystal Studio')
+      expect(about).toContain('CrystalPlatforms')
       expect(about).not.toMatch(OLD_NAME)
     })
 
-    it('Terms.tsx uses "Crystal Studio" (no old display name)', () => {
+    it('Terms.tsx uses "CrystalPlatforms" (no old display name)', () => {
       const terms = readFile('src/pages/Terms.tsx')
-      expect(terms).toContain('Crystal Studio')
+      expect(terms).toContain('CrystalPlatforms')
       expect(terms).not.toMatch(OLD_NAME)
     })
   })
@@ -132,7 +134,7 @@ describe('Rebrand guard — Crystal Studio (Faza 1)', () => {
   })
 })
 
-// Rebrand guard — Faza 2: pełne logo „Crystal Studio" w nagłówku (issue #23).
+// Rebrand guard — Faza 2: pełne logo „CrystalPlatforms" w nagłówku (issue #23).
 // Chroni przed regresją: nagłówek musi renderować pełne logo, a martwy
 // pusty plik crystal-icon.svg ma zniknąć.
 describe('Rebrand guard — pełne logo w nagłówku (Faza 2)', () => {
@@ -146,7 +148,7 @@ describe('Rebrand guard — pełne logo w nagłówku (Faza 2)', () => {
 
   it('logo <img> has non-empty alt text for screen readers', () => {
     const header = readFile('src/components/layout/Header.tsx')
-    expect(header).toContain('alt="Crystal Studio"')
+    expect(header).toContain('alt="CrystalPlatforms"')
   })
 
   it('logo is static — no hover expansion and no pulse/glow animation', () => {
@@ -168,9 +170,10 @@ describe('Rebrand guard — pełne logo w nagłówku (Faza 2)', () => {
 
 // Rebrand guard — Faza 3: linki GitHub → organizacja CrystalPlatforms (issue #24).
 // Uwaga: docelowo org miał się nazywać „CrystalStudio", ale ta nazwa była zajęta
-// na GitHubie, więc org został przemianowany na „CrystalPlatforms". Brand strony
-// („Crystal Studio") i domena (crystal-studio.dev) pozostają bez zmian — to tylko
-// identyfikator orgu GitHub.
+// na GitHubie, więc org został przemianowany na „CrystalPlatforms". Domena
+// (crystal-studio.dev) pozostaje bez zmian. Historia decyzji displayowej nazwy:
+// najpierw „Crystal Studio" (rozjazd z orgem), decyzją ownera z 2026-12-14
+// napisy marki ujednolicone z orgiem → „CrystalPlatforms".
 // Chroni przed regresją: wszystkie klikalne linki github.com/ wskazują nowy org
 // CrystalPlatforms; stary org CrystalGamesStudio w linkach github.com/ znika.
 // Uwaga: raw.githubusercontent (instalatory), npm scope i Homebrew tap zostają

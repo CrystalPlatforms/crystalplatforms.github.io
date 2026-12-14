@@ -6,7 +6,7 @@
   },
   "header": {
     "icon": "Gem",
-    "text": "Crystal Studio",
+    "text": "CrystalPlatforms",
     "navItems": [
       {
         "text": "Home",
@@ -28,7 +28,7 @@
   },
   "hero": {
     "headline": "Welcome to",
-    "headlineAccent": "Crystal Studio",
+    "headlineAccent": "CrystalPlatforms",
     "subheadline": "Innovative games and cutting-edge apps that combine passion with technology. Explore our collection of web games and desktop applications.",
     "ctaText": "Explore Products",
     "ctaLink": "/products",
@@ -134,7 +134,7 @@
         "name": "Entertainment",
         "items": [
           {
-            "question": "What types of games does Crystal Studio create?",
+            "question": "What types of games does CrystalPlatforms create?",
             "answer": "We create a variety of web-based games including arcade adventures, puzzle games, and action-packed experiences. Our games focus on unique mechanics and engaging gameplay."
           },
           {
@@ -179,11 +179,11 @@
         "name": "About",
         "items": [
           {
-            "question": "What is Crystal Studio?",
-            "answer": "Crystal Studio is a game development company focused on creating innovative games and applications that combine passion with technology. We're dedicated to delivering unique gaming experiences."
+            "question": "What is CrystalPlatforms?",
+            "answer": "CrystalPlatforms is a game development company focused on creating innovative games and applications that combine passion with technology. We're dedicated to delivering unique gaming experiences."
           },
           {
-            "question": "When was Crystal Studio founded?",
+            "question": "When was CrystalPlatforms founded?",
             "answer": "We're a growing studio passionate about creating quality games and apps. Our team is committed to innovation and community engagement."
           },
           {
@@ -204,7 +204,7 @@
           },
           {
             "question": "Where are you located?",
-            "answer": "Crystal Studio operates as a digital-first company. We have a global reach and work with team members and players from around the world."
+            "answer": "CrystalPlatforms operates as a digital-first company. We have a global reach and work with team members and players from around the world."
           },
           {
             "question": "How can I stay updated with your latest news?",
@@ -269,7 +269,7 @@
         "name": "General",
         "items": [
           {
-            "question": "How can I contact Crystal Studio?",
+            "question": "How can I contact CrystalPlatforms?",
             "answer": "You can reach us through our contact page (/contact), via email, or through our social media channels on X and YouTube. We'd love to hear from you!"
           },
           {
@@ -320,7 +320,7 @@
     "ctaLink": "/products",
     "ctaIcon": "Gamepad2",
     "quote": {
-      "text": "Crystal Studio brings innovation and fun together in every product!",
+      "text": "CrystalPlatforms brings innovation and fun together in every product!",
       "icon": "Quote"
     }
   },
@@ -426,7 +426,7 @@
         "url": "https://github.com/CrystalPlatforms"
       }
     ],
-    "copyright": "Crystal Studio.",
+    "copyright": "CrystalPlatforms.",
     "copyrightLink": "https://crystal-studio.dev",
     "copyrightReserve": "All rights reserved"
   }

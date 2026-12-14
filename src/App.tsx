@@ -1,6 +1,9 @@
 import { HashRouter, Routes, Route, Navigate, useLocation } from 'react-router'
 import { Header } from './components/layout/Header'
 import { ScrollToTop } from './components/layout/ScrollToTop'
+import { ContentSkeleton } from './components/layout/ContentSkeleton'
+import { ContentError } from './components/layout/ContentError'
+import { useContentStatus } from './hooks/useContentData'
 import { HeroSection } from './components/home/HeroSection'
 import { FeaturesSection } from './components/home/FeaturesSection'
 import { ProductsShowcase } from './components/home/ProductsShowcase'
@@ -50,12 +53,18 @@ function App() {
 }
 
 // Powłoka układu. Na trasach gier chowamy nagłówek i stopkę — gracz widzi tylko grę.
+// Dopóki content.json się pobiera — skeleton w kształcie układu; po porażce —
+// przyjazny błąd z retry (faza 1 redesignu Creu, issue #98).
 function Shell() {
   const { pathname } = useLocation()
   const isGameRoute = GAME_ROUTES.includes(pathname)
+  const { status, retry } = useContentStatus()
+
+  if (status === 'loading') return <ContentSkeleton />
+  if (status === 'error') return <ContentError onRetry={retry} />
 
   return (
-    <div className="flex flex-col min-h-screen bg-gray-900">
+    <div className="flex flex-col min-h-screen bg-creu-bg text-creu-fg font-sans">
       {!isGameRoute && <Header />}
       <Routes>
         <Route path="/" element={<HomePage />} />

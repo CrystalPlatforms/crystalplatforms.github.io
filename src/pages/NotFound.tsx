@@ -14,7 +14,7 @@ export function NotFound() {
   return (
     <main className="flex-grow flex flex-col items-center justify-center px-4 py-8">
       {/* React 19 sam przenosi <title> do <head>; po wyjściu ze strony wraca tytuł z index.html. */}
-      <title>Page not found | Crystal Studio</title>
+      <title>Page not found | CrystalPlatforms</title>
       <h1 className="sr-only">Page not found</h1>
 
       {/* Buźka jest dekoracją: czytnik ekranu dostaje sam nagłówek. */}

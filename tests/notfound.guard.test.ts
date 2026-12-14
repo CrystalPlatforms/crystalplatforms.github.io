@@ -42,8 +42,8 @@ describe('404 — zła ścieżka bez hasha (GitHub Pages)', () => {
     expect(fallback).toContain('href="/"')
   })
 
-  it('404.html używa nazwy marki „Crystal Studio" (bez starych wariantów)', () => {
-    expect(fallback).toContain('Crystal Studio')
+  it('404.html używa nazwy marki „CrystalPlatforms" (bez starych wariantów)', () => {
+    expect(fallback).toContain('CrystalPlatforms')
     expect(fallback).not.toMatch(/CrystalGames|Crystal\s+Games?\s+Studio/i)
   })
 })

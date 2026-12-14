@@ -2,6 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Fundament motywu Creu — strona siedzi na tokenach creu.css i przełącza się
+   razem z data-theme. Komponenty Creu stylują wyłącznie własne klasy, więc
+   html/body konfigurujemy sami. */
+:root {
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+html {
+  background-color: var(--creu-bg);
+  color: var(--creu-fg);
+}
+
+body {
+  font-family: 'ABeeZee', ui-sans-serif, sans-serif, system-ui;
+  letter-spacing: var(--creu-tracking, 0.025em);
+  background-color: var(--creu-bg);
+  color: var(--creu-fg);
+}
+
 @keyframes floating {
   0% {
     transform: translateY(0px);

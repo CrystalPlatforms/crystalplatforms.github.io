@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Projekt
 
-Landing page Crystal Studio (studio gier) — aplikacja SPA w React, hostowana statycznie na GitHub Pages pod własną domeną `crystal-studio.dev` (plik `CNAME`). Strona ma konwertować: prezentuje gry i aplikacje studia oraz zachęca do gry/zakupu.
+Landing page CrystalPlatforms (studio gier) — aplikacja SPA w React, hostowana statycznie na GitHub Pages pod własną domeną `crystal-studio.dev` (plik `CNAME`). Strona ma konwertować: prezentuje gry i aplikacje studia oraz zachęca do gry/zakupu.
 
 ## Komendy
 
