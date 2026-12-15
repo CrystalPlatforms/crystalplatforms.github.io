@@ -1,9 +1,4 @@
 {
-  "stickyBar": {
-    "icon": "Backpack",
-    "text": "Discover our games and apps - Play now!",
-    "link": "/products"
-  },
   "header": {
     "icon": "Gem",
     "text": "CrystalPlatforms",
@@ -36,7 +31,6 @@
   },
   "features": {
     "headline": "What Makes Us Different",
-    "subheadline": "Discover the unique features and innovations across our games and applications.",
     "items": [
       {
         "icon": "Gamepad2",
@@ -59,30 +53,30 @@
     "headline": "Our Products",
     "items": [
       {
-        "icon": "Gamepad2",
-        "imageUrl": "/images/schoolsout.png",
-        "title": "School's Out!",
-        "buttonText": "Play Now",
-        "buttonLink": "/schools-out"
-      },
-      {
-        "icon": "Trophy",
-        "imageUrl": "/images/sprintandsurvive.png",
-        "title": "Sprint'n Survive!",
-        "buttonText": "Play Now",
-        "buttonLink": "/sprint-and-survive"
-      },
-      {
-        "icon": "Trophy",
-        "imageUrl": "/images/exsize-preview.png",
-        "title": "ExSize",
+        "icon": "Globe",
+        "imageUrl": "/images/umux-preview.png",
+        "title": "umux",
         "buttonText": "Learn More",
-        "buttonLink": "/products/exsize"
+        "buttonLink": "/products/umux"
+      },
+      {
+        "icon": "Package",
+        "imageUrl": "/images/klepai-preview.png",
+        "title": "klepai",
+        "buttonText": "Learn More",
+        "buttonLink": "/products/klepai"
+      },
+      {
+        "icon": "Zap",
+        "imageUrl": "/images/adm-preview.png",
+        "title": "ADM-CLI",
+        "buttonText": "Learn More",
+        "buttonLink": "/products/adm-cli"
       },
       {
         "icon": "Star",
-        "title": "More Coming Soon",
-        "buttonText": "View All",
+        "title": "See More",
+        "buttonText": "See More",
         "buttonLink": "/products"
       }
     ]
@@ -110,17 +104,22 @@
     ]
   },
   "socialProof": {
-    "headline": "What Our Community Says",
-    "items": [
+    "headline": "CrystalPlatforms in Numbers",
+    "facts": [
       {
-        "icon": "ThumbsUp",
-        "quote": "School's Out! is addictively fun and challenging! The unique mechanics keep me coming back.",
-        "rating": 5
+        "icon": "Gamepad2",
+        "value": "3",
+        "label": "Web games"
       },
       {
-        "icon": "Heart",
-        "quote": "Coin Collector is perfect for quick gaming sessions. Simple yet engaging gameplay!",
-        "rating": 4
+        "icon": "Package",
+        "value": "6",
+        "label": "Apps & tools"
+      },
+      {
+        "icon": "Github",
+        "value": "10+",
+        "label": "Open-source repos"
       }
     ],
     "ctaText": "Explore All Products",
@@ -315,14 +314,20 @@
   "goodBuy": {
     "rating": 5,
     "headline": "Ready to Start Your Journey?",
-    "subheadline": "Join our community and discover amazing games and apps crafted with passion and innovation!",
-    "ctaText": "Get Started",
-    "ctaLink": "/products",
-    "ctaIcon": "Gamepad2",
-    "quote": {
-      "text": "CrystalPlatforms brings innovation and fun together in every product!",
-      "icon": "Quote"
-    }
+    "ctas": [
+      {
+        "text": "Download umux",
+        "link": "/products/umux"
+      },
+      {
+        "text": "Download Klepai",
+        "link": "/products/klepai"
+      },
+      {
+        "text": "Install ADM",
+        "link": "/products/adm-cli"
+      }
+    ]
   },
   "footer": {
     "columns": [
@@ -347,12 +352,8 @@
             "url": "/schools-out"
           },
           {
-            "text": "Coin Collector",
-            "url": "/coin-collector"
-          },
-          {
-            "text": "Upcoming Titles",
-            "url": ""
+            "text": "See More",
+            "url": "/products"
           }
         ]
       },
@@ -364,24 +365,8 @@
             "url": "/products/exsize"
           },
           {
-            "text": "Wspolniak",
-            "url": "/products/wspolniak"
-          },
-          {
-            "text": "umux",
-            "url": "/products/umux"
-          },
-          {
-            "text": "klepai",
-            "url": "/products/klepai"
-          },
-          {
-            "text": "ADM-CLI",
-            "url": "/products/adm-cli"
-          },
-          {
-            "text": "Creu",
-            "url": "/products/creu"
+            "text": "See More",
+            "url": "/products"
           }
         ]
       },

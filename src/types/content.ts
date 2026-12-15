@@ -1,9 +1,3 @@
-export interface StickyBarContent {
-  icon: string
-  text: string
-  link: string
-}
-
 export interface NavItem {
   text: string
   link: string
@@ -32,7 +26,7 @@ export interface FeatureItem {
 
 export interface FeaturesContent {
   headline: string
-  subheadline: string
+  subheadline?: string
   items: FeatureItem[]
 }
 
@@ -63,15 +57,17 @@ export interface GamesContent {
   items: Game[]
 }
 
-export interface SocialProofItem {
+// Pasek faktów o studiu (issue #101): żadnych wymyślonych opinii ani ocen —
+// tylko weryfikowalne liczby (gry / aplikacje / projekty open-source).
+export interface SocialProofFact {
   icon: string
-  quote: string
-  rating: number
+  value: string
+  label: string
 }
 
 export interface SocialProofContent {
   headline: string
-  items: SocialProofItem[]
+  facts: SocialProofFact[]
   ctaText: string
   ctaLink: string
   ctaIcon: string
@@ -116,21 +112,20 @@ export interface FooterContent {
   copyrightReserve: string
 }
 
+// Kształt po decyzjach ownera (2026-12-15): bez podtytułu i cytatu —
+// zamykające CTA to trzy przyciski produktowe z tablicy `ctas`.
+export interface GoodBuyCta {
+  text: string
+  link: string
+}
+
 export interface GoodBuySection {
   rating: number
   headline: string
-  subheadline: string
-  ctaText: string
-  ctaLink: string
-  ctaIcon: string
-  quote: {
-    text: string
-    icon: string
-  }
+  ctas: GoodBuyCta[]
 }
 
 export interface ContentData {
-  stickyBar: StickyBarContent
   header: HeaderContent
   hero: HeroContent
   features: FeaturesContent

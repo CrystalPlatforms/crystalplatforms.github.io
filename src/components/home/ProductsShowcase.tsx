@@ -1,101 +1,98 @@
 import { useContentData } from '../../hooks/useContentData'
 import { ContentData } from '../../types/content'
 import { getIconComponent } from '../../utils/helpers'
-import { cn } from '../../utils/helpers'
-import { glowAnimation, pixelBorder, gameButton } from '../../utils/game-effects'
+import {
+  Card,
+  CardBody,
+  CardFooter,
+  CardHeader,
+  CardMedia,
+  Container,
+  Heading,
+} from '@crystalplatforms/creu'
 import { Link } from 'react-router'
 
+// Przyciski kart: niższe po korekcie ownera (wysokość 48px), szerokość
+// zostaje z wersji 2× (padding poziomy 32px) — napisy i ikona bez zmian.
+// Nadpisanie klasy size przez Tailwind działa, bo index.css (utilities)
+// wczytywane są po creu.css (wzorzec z pilota).
+const ctaClass =
+  'creu-button creu-button--accent creu-button--md h-[48px] px-8'
+const disabledCtaClass =
+  'creu-button creu-button--bordered creu-button--md h-[48px] px-8 cursor-not-allowed'
+
+/**
+ * Products Showcase w szacie Creu (faza 3 redesignu — issue #100).
+ * Treść 1:1 z content.json; cele linków bez zmian (wewnętrzne przez react-router —
+ * hrefy #/, zewnętrzne w nowej karcie z rel="noopener noreferrer").
+ * Band CardMedia ma sztywną wysokość, więc miejsce pod obraz jest zarezerwowane
+ * zanim obraz dojdzie — zero przesunięcia układu (CLS) przy ładowaniu.
+ */
 export function ProductsShowcase() {
   const { productsShowcase } = useContentData() as ContentData
 
-  if (!productsShowcase || !productsShowcase.items || productsShowcase.items.length === 0) return null
+  if (!productsShowcase || !productsShowcase.items || productsShowcase.items.length === 0)
+    return null
 
   return (
-    <div className="bg-gradient-to-b from-gray-900 to-gray-800 py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-purple-300 text-center mb-12">
-          {productsShowcase.headline}
-        </h2>
-        <div className="grid grid-cols-1 gap-y-10 sm:grid-cols-2 gap-x-6 lg:grid-cols-4 xl:gap-x-8">
-          {productsShowcase.items.map((product, index) => {
-            const IconComponent = getIconComponent(product.icon)
-            return (
-              <div key={index} 
-                className={cn(
-                  "group relative flex flex-col bg-gray-800",
-                  "rounded-lg overflow-hidden transform transition-all duration-300",
-                  pixelBorder,
-                  "hover:-translate-y-2 hover:shadow-lg hover:shadow-indigo-500/50"
-                )}
-              >
-                <div className="w-full aspect-w-1 aspect-h-1 bg-gradient-to-br from-indigo-900 to-purple-900 rounded-t-md overflow-hidden">
-                  {product.imageUrl ? (
-                    <img
-                      src={product.imageUrl}
-                      alt={product.title}
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center p-6">
-                      <IconComponent aria-hidden="true" className={cn(
-                        "h-20 w-20 text-indigo-300",
-                        glowAnimation
-                      )} />
+    <section className="bg-creu-bg">
+      <Container maxWidth="xl" padding="lg">
+        <div className="py-12 sm:py-16">
+          <Heading level={2} className="text-center text-3xl sm:text-4xl">
+            {productsShowcase.headline}
+          </Heading>
+
+          <div className="mt-10 grid grid-cols-1 gap-y-10 gap-x-6 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
+            {productsShowcase.items.map((product, index) => {
+              const IconComponent = getIconComponent(product.icon)
+
+              return (
+                <Card key={index} variant="bordered" hoverable className="flex h-full flex-col">
+                  <CardMedia
+                    src={product.imageUrl}
+                    alt={product.title}
+                    height={180}
+                  >
+                    {/* Produkt bez podglądu — ten sam sztywny pas, ikona zamiast zdjęcia. */}
+                    <div className="flex h-full w-full items-center justify-center p-6">
+                      <IconComponent aria-hidden="true" className="h-16 w-16 text-creu-fg-muted" />
                     </div>
-                  )}
-                </div>
-                <div className="mt-4 flex-grow flex flex-col p-4">
-                  <h3 className="text-lg font-bold text-white/80 text-center mb-4">
-                    {product.title}
-                  </h3>
-                  <div className="mt-auto">
+                  </CardMedia>
+
+                  <CardHeader title={product.title} titleAs="h3" className="items-center text-center" />
+                  <CardBody className="text-center" />
+
+                  <CardFooter justify="end" className="justify-center">
                     {product.buttonLink ? (
                       product.buttonLink.startsWith('/') ? (
-                        <Link
-                          to={product.buttonLink}
-                          className={cn(
-                            "flex items-center justify-center px-4 py-2",
-                            "bg-gradient-to-r from-indigo-500 to-purple-500",
-                            "text-white rounded-md font-medium",
-                            pixelBorder,
-                            gameButton,
-                            "hover:from-indigo-600 hover:to-purple-600"
-                          )}
-                        >
-                          <IconComponent aria-hidden="true" className="h-4 w-4 mr-2" />
+                        <Link to={product.buttonLink} className={ctaClass}>
+                          <IconComponent aria-hidden="true" className="h-4 w-4" />
                           {product.buttonText}
                         </Link>
                       ) : (
                         <a
                           href={product.buttonLink}
-                          className={cn(
-                            "flex items-center justify-center px-4 py-2",
-                            "bg-gradient-to-r from-indigo-500 to-purple-500",
-                            "text-white rounded-md font-medium",
-                            pixelBorder,
-                            gameButton,
-                            "hover:from-indigo-600 hover:to-purple-600"
-                          )}
+                          className={ctaClass}
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <IconComponent aria-hidden="true" className="h-4 w-4 mr-2" />
+                          <IconComponent aria-hidden="true" className="h-4 w-4" />
                           {product.buttonText}
                         </a>
                       )
                     ) : (
-                      <span className="flex items-center justify-center px-4 py-2 bg-gray-700 text-gray-400 rounded-md cursor-not-allowed">
-                        <IconComponent aria-hidden="true" className="h-4 w-4 mr-2" />
+                      <span className={disabledCtaClass}>
+                        <IconComponent aria-hidden="true" className="h-4 w-4" />
                         {product.buttonText}
                       </span>
                     )}
-                  </div>
-                </div>
-              </div>
-            )
-          })}
+                  </CardFooter>
+                </Card>
+              )
+            })}
+          </div>
         </div>
-      </div>
-    </div>
+      </Container>
+    </section>
   )
 }

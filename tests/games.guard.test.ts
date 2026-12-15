@@ -36,10 +36,10 @@ describe('Games — osadzanie gier przez iframe (issue #27)', () => {
     })
   })
 
-  describe('spójność linków „Play Now" ze slugami gier', () => {
-    it(`karta showcase „School's Out!" linkuje do /schools-out`, () => {
-      const item = content.productsShowcase.items.find((i) => i.title === "School's Out!")
-      expect(item?.buttonLink).toBe('/schools-out')
+  describe('spójność linków gier po decyzji ownera (2026-12-15)', () => {
+    it('gry nie mają już kafelków w showcase (decyzja ownera) — trasy i games.items zostają', () => {
+      expect(content.productsShowcase.items.find((i) => i.title === "School's Out!")).toBeUndefined()
+      expect(findGame('schools-out')).toBeDefined()
     })
   })
 })

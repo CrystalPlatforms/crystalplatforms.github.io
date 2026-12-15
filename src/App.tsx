@@ -8,6 +8,7 @@ import { HeroSection } from './components/home/HeroSection'
 import { FeaturesSection } from './components/home/FeaturesSection'
 import { ProductsShowcase } from './components/home/ProductsShowcase'
 import { SocialProofSection } from './components/home/SocialProofSection'
+import { FAQSection } from './components/home/FAQSection'
 import { Footer } from './components/layout/Footer'
 import { GoodBuySection } from './components/home/GoodBuySection'
 import { Products } from './pages/Products'
@@ -34,6 +35,8 @@ function HomePage() {
         <FeaturesSection />
         <ProductsShowcase />
         <SocialProofSection />
+        <FAQSection />
+        {/* GoodBuy zamyka stronę — ostatnie CTA przed stopką. */}
         <GoodBuySection />
       </main>
     </>

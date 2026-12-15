@@ -1,48 +1,44 @@
 import { useContentData } from '../../hooks/useContentData'
 import { ContentData } from '../../types/content'
 import { getIconComponent } from '../../utils/helpers'
-import { cn } from '../../utils/helpers'
-import { pixelBorder } from '../../utils/game-effects'
+import { Container, Separator } from '@crystalplatforms/creu'
 import { Link } from 'react-router'
 
+const footerLinkClass =
+  'text-creu-fg-muted transition-colors duration-200 hover:text-creu-fg'
+
+/**
+ * Stopka w szacie Creu (faza redesignu — issue #101). Kolumny linków z treści
+ * (w tym Legal → Privacy Policy i Terms of Service), ikony social media,
+ * copyright. Treść 1:1 z content.json — cele linków bez zmian.
+ */
 export function Footer() {
   const { footer } = useContentData() as ContentData
 
   if (!footer) return null
 
   return (
-    <footer className="bg-gradient-to-b from-gray-900 to-black text-indigo-200">
-      <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:py-16 lg:px-8">
-        <div className="xl:grid xl:grid-cols-3 xl:gap-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 xl:col-span-3">
+    <footer className="border-t border-creu-border bg-creu-bg">
+      <Container maxWidth="xl" padding="lg">
+        <div className="py-12 lg:py-16">
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
             {footer.columns.map((column, index) => (
-              <div 
-                key={index}
-                className={cn(
-                  "p-4 rounded-lg bg-gray-800/50",
-                  pixelBorder,
-                  "hover:shadow-[0_0_15px_0_rgba(99,102,241,0.3)]",
-                  "transition-all duration-300"
-                )}
-              >
-                <h3 className="text-lg font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400 tracking-widest uppercase mb-4">
+              <div key={index}>
+                <h3 className="text-sm font-medium tracking-wide text-creu-fg uppercase">
                   {column.title}
                 </h3>
-                <ul className="space-y-4">
+                <ul className="mt-4 space-y-3">
                   {column.links.map((link, linkIndex) => (
                     <li key={linkIndex}>
                       {link.url ? (
                         link.url.startsWith('/') ? (
-                          <Link 
-                            to={link.url} 
-                            className="text-base text-indigo-300 hover:text-indigo-100 transition-colors"
-                          >
+                          <Link to={link.url} className={footerLinkClass}>
                             {link.text}
                           </Link>
                         ) : (
-                          <a 
-                            href={link.url} 
-                            className="text-base text-indigo-300 hover:text-indigo-100 transition-colors"
+                          <a
+                            href={link.url}
+                            className={footerLinkClass}
                             target="_blank"
                             rel="noopener noreferrer"
                           >
@@ -50,9 +46,7 @@ export function Footer() {
                           </a>
                         )
                       ) : (
-                        <span className="text-base text-gray-600 cursor-not-allowed">
-                          {link.text}
-                        </span>
+                        <span className="text-creu-fg-muted/50">{link.text}</span>
                       )}
                     </li>
                   ))}
@@ -60,48 +54,48 @@ export function Footer() {
               </div>
             ))}
           </div>
-        </div>
 
-        <div className="mt-8 border-t border-indigo-500/20 pt-8 md:flex md:items-center md:justify-between">
-          <div className="flex space-x-6 md:order-2">
-            {footer.socialMedia.map((item, index) => {
-              const IconComponent = getIconComponent(item.icon)
-              return (
-                <a 
-                  key={index} 
-                  href={item.url} 
-                  className={cn(
-                    "text-indigo-400 hover:text-indigo-300 transition-colors"
-                  )}
+          <Separator className="my-8" />
+
+          <div className="md:flex md:items-center md:justify-between">
+            <div className="flex space-x-6 md:order-2">
+              {footer.socialMedia.map((item, index) => {
+                const IconComponent = getIconComponent(item.icon)
+                return (
+                  <a
+                    key={index}
+                    href={item.url}
+                    className="creu-icon-button creu-icon-button--plain creu-icon-button--sm"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span className="sr-only">{item.icon}</span>
+                    <IconComponent aria-hidden="true" className="h-5 w-5" />
+                  </a>
+                )
+              })}
+            </div>
+            <p className="mt-8 text-creu-fg-muted md:mt-0 md:order-1">
+              {`© 2023-${new Date().getFullYear()}  `}
+              {footer.copyrightLink.startsWith('/') ? (
+                <Link to={footer.copyrightLink} className="hover:text-creu-fg">
+                  {footer.copyright}
+                </Link>
+              ) : (
+                <a
+                  href={footer.copyrightLink}
+                  className="hover:text-creu-fg"
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
-                  <span className="sr-only">{item.icon}</span>
-                  <IconComponent className="h-6 w-6" aria-hidden="true" />
+                  {footer.copyright}
                 </a>
-              )
-            })}
+              )}{' '}
+              {footer.copyrightReserve}
+            </p>
           </div>
-          <p className="mt-8 text-base text-indigo-400/60 md:mt-0 md:order-1">
-            {`© 2023-${new Date().getFullYear()}  `}
-            {footer.copyrightLink.startsWith('/') ? (
-              <Link 
-                to={footer.copyrightLink} 
-                className="text-indigo-400 hover:text-indigo-300 transition-colors"
-              >
-                {footer.copyright}
-              </Link>
-            ) : (
-              <a 
-                href={footer.copyrightLink} 
-                className="text-indigo-400 hover:text-indigo-300 transition-colors"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {footer.copyright}
-              </a>
-            )} {footer.copyrightReserve}
-          </p>
         </div>
-      </div>
+      </Container>
     </footer>
   )
 }

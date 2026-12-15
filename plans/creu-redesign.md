@@ -10,10 +10,10 @@ status i wnioski. Decyzje trwałe i granice faz pochodzą z PRD #97.
 |---|------|--------|--------|
 | 1 | Fundament motywu + stany ładowania | Creu 1.0.2, tokeny→Tailwind, ABeeZee self-hosted, system motywów (dark default, localStorage, zero FOUC), skeleton + błąd z retry | Zaimplementowana (issue #98) — czeka na akceptację screenshotów HITL |
 | 2 | Pilot: Header + Hero | AppBar z przełącznikiem motywu, Hero w Creu, cele linków bez zmian | Zaimplementowana (issue #99) — czeka na akceptację screenshotów HITL (bramka dla faz 3–11) |
-| 3 | Sekcje: Features + Products Showcase | Restylizacja na komponentach Creu | Do zrobienia |
-| 4 | Footer + StickyBar | Migracja szkieletu | Do zrobienia |
-| 5 | SocialProof → pasek faktów | Usunięcie wymyślonych opinii (LEGAL), nowy kształt danych | Do zrobienia |
-| 6 | GoodBuy + FAQ (strona główna) | Restylizacja | Do zrobienia |
+| 3 | Sekcje: Features + Products Showcase | Restylizacja na komponentach Creu | Zaimplementowana (issue #100) — czeka na akceptację screenshotów HITL |
+| 4 | Footer + StickyBar | Migracja szkieletu | Zaimplementowana (issue #101) — czeka na akceptację screenshotów HITL |
+| 5 | SocialProof → pasek faktów | Usunięcie wymyślonych opinii (LEGAL), nowy kształt danych | Zaimplementowana (issue #101) — teksty paska do zatwierdzenia HITL |
+| 6 | GoodBuy + FAQ (strona główna) | Restylizacja | Zaimplementowana (issue #101) — czeka na akceptację screenshotów HITL |
 | 7 | Podstrony produktowe (8) | Podejście hybrydowe, decyzja o wspólnym layoucie przy 3+ zbiegłych | Do zrobienia |
 | 8 | Strony informacyjne | About, Contact, FAQ, Privacy, Terms, Products, NotFound | Do zrobienia |
 | 9 | Gry | PlayGame/GamePlayer — szata bez zmian logicznych | Do zrobienia |
@@ -49,6 +49,28 @@ Uwagi:
 
 ## Wnioski z faz 1–2
 
+- **Decyzje ownera (2026-12-15, po fazach 3–6 / issues #100–#101):** StickyBar
+  usunięty całkowicie (komponent, dane, typy, testy) zamiast migracji;
+  FAQSection na stronie głównej przywrócony (jak w oryginalnym szkielecie);
+  stopka — kolumny Games/Apps z jedną pozycją + „See More" do /products;
+  features.subheadline usunięte z treści (pole opcjonalne w typach); logo w
+  headerze 2× (h-40/md:h-48); navbar sticky na desktopie; przyciski kart
+  produktowych 2× md (76px, napisy bez zmian); socials w stopce w rozmiarze
+  creu-icon-button--sm (jak GitHub w navbarze).
+- **Korekty ownera II runda (2026-12-15):** cytat GoodBuy usunięty (treść,
+  typy, guard test przerobiony na „quote nie istnieje"); przyciski kart
+  produktowych niższe (48px) przy zachowanej szerokości 2×; navbar na
+  desktopie sticky, ale po przescrolowaniu logo się zwija (h-0, fade) —
+  zostaje sam pasek nawigacji pod sufitem.
+- **Korekty ownera III runda (2026-12-15):** GoodBuy bez podtytułu; CTA
+  „Get Started" zastąpione trzema przyciskami produktowymi z treści
+  (`goodBuy.ctas[]`: Download umux / Download Klepai / Install ADM → strony
+  produktów); showcase „Our Products" poszerzony o kafelki umux, klepai
+  i ADM-CLI (podglądy z public/images); kafelek „More Coming Soon" → „See More"
+  (link do /products). **Uściślenie (sama runda):** showcase zawiera WYŁĄCZNIE
+  umux, klepai, ADM-CLI i See More — School's Out!, Sprint'n Survive! i ExSize
+  usunięte z kafelków (strony produktów, trasy gier i games.items zostają;
+  strażniki products/games/rebrand zaktualizowane).
 - **Rebrand napisów (decyzja ownera, 2026-12-14, w trakcie fazy 2):** wszystkie
   napisy „Crystal Studio" → „CrystalPlatforms" (content.json, tytuł karty, 404.html,
   About/Terms/NotFound, alt logo, guardy rebrand). Domena crystal-studio.dev i logo

@@ -51,10 +51,8 @@ describe('Rebrand guard — CrystalPlatforms (Faza 1)', () => {
       expect(content.hero.headlineAccent).toBe('CrystalPlatforms')
     })
 
-    it('goodBuy quote uses "CrystalPlatforms"', () => {
-      expect(content.goodBuy.quote.text).toBe(
-        'CrystalPlatforms brings innovation and fun together in every product!'
-      )
+    it('goodBuy has no quote field (removed by owner decision 2026-12-15)', () => {
+      expect(content.goodBuy).not.toHaveProperty('quote')
     })
 
     it('mentions the studio in FAQ only as "CrystalPlatforms" (never old variants)', () => {
@@ -246,19 +244,10 @@ describe('Rebrand guard — linki GitHub → CrystalPlatforms (Faza 3)', () => {
 
 // Sekcja products na stronie głównej — chroni układ kart produktów.
 describe('Products showcase (sekcja products)', () => {
-  it('ExSize is listed before the "More Coming Soon" card', () => {
+  it('showcase ends with the "See More" card', () => {
     const titles = content.productsShowcase.items.map((i) => i.title)
-    const exsizeIndex = titles.indexOf('ExSize')
-    const comingSoonIndex = titles.indexOf('More Coming Soon')
-    expect(exsizeIndex).toBeGreaterThanOrEqual(0)
-    expect(comingSoonIndex).toBeGreaterThanOrEqual(0)
-    expect(exsizeIndex).toBeLessThan(comingSoonIndex)
-  })
-
-  it('ExSize card links to its product page', () => {
-    const exsize = content.productsShowcase.items.find((i) => i.title === 'ExSize')
-    expect(exsize).toBeDefined()
-    expect(exsize?.buttonLink).toBe('/products/exsize')
+    expect(titles.length).toBeGreaterThan(0)
+    expect(titles[titles.length - 1]).toBe('See More')
   })
 })
 

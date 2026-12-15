@@ -32,10 +32,15 @@ const THEME_CYCLE: CreuThemeMode[] = ['system', 'light', 'dark']
  * „system", zapis w localStorage pod CREU_THEME_STORAGE_KEY; resolvedTheme
  * nakładany jest na <html data-theme> (przed malowaniem robi to inline
  * bootstrap z index.html). Przełącznik: jeden ikonowy przycisk (ThemeToggle).
+ * Na desktopie nagłówek jest przyklejony do góry, ale po przescrolowaniu
+ * logo się zwija — zostaje sam pasek nawigacji (nie zasłania połowy strony).
  */
 export function Header() {
   const { header } = useContentData() as ContentData
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  // Stan scrolla (desktop): po przescrolowaniu logo się zwija — sticky
+  // zostaje tylko pasek nawigacji, przyklejony pod sam sufit.
+  const [isScrolled, setIsScrolled] = useState(false)
   const { mode, resolvedTheme, setMode } = useCreuTheme({
     defaultValue: 'system',
     storageKey: CREU_THEME_STORAGE_KEY,
@@ -44,6 +49,13 @@ export function Header() {
   useEffect(() => {
     applyResolvedTheme(resolvedTheme)
   }, [resolvedTheme])
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   if (!header) return null
 
@@ -95,14 +107,16 @@ export function Header() {
   )
 
   return (
-    <header className="relative z-50">
+    <header className="relative z-50 bg-creu-bg md:sticky md:top-0">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between py-2">
-          <Link to="/" className="flex items-center">
+          <Link to="/" className="flex items-center overflow-hidden">
             <img
               src="/images/CrystalLogo.png"
               alt="CrystalPlatforms"
-              className="h-20 w-auto md:h-24"
+              className={`h-40 w-auto md:h-48 transition-all duration-300 ${
+                isScrolled ? 'md:h-0 md:opacity-0' : ''
+              }`}
             />
           </Link>
 

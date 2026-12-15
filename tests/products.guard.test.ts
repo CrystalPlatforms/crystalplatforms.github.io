@@ -17,12 +17,16 @@ describe('Showcase na stronie głównej (issue: usunięcie Coin Collector)', () 
     expect(showcase.find((i) => i.title === 'Coin Collector')).toBeUndefined()
   })
 
-  it('pozostałe karty showcase zostały na miejscu', () => {
+  it('karty showcase po decyzji ownera (2026-12-15): narzędzia + See More', () => {
     const titles = showcase.map((i) => i.title)
-    expect(titles).toContain("School's Out!")
-    expect(titles).toContain("Sprint'n Survive!")
-    expect(titles).toContain('ExSize')
-    expect(titles).toContain('More Coming Soon')
+    expect(titles).toContain('umux')
+    expect(titles).toContain('klepai')
+    expect(titles).toContain('ADM-CLI')
+    expect(titles).toContain('See More')
+    // Gry i ExSize usunięte z kafelków (strony/tras zostają):
+    expect(titles).not.toContain("School's Out!")
+    expect(titles).not.toContain("Sprint'n Survive!")
+    expect(titles).not.toContain('ExSize')
   })
 
   it('Coin Collector jako GRA nadal istnieje w games.items (usunięto tylko kafeł na /)', () => {
