@@ -14,7 +14,7 @@ status i wnioski. Decyzje trwałe i granice faz pochodzą z PRD #97.
 | 4 | Footer + StickyBar | Migracja szkieletu | Zaimplementowana (issue #101) — czeka na akceptację screenshotów HITL |
 | 5 | SocialProof → pasek faktów | Usunięcie wymyślonych opinii (LEGAL), nowy kształt danych | Zaimplementowana (issue #101) — teksty paska do zatwierdzenia HITL |
 | 6 | GoodBuy + FAQ (strona główna) | Restylizacja | Zaimplementowana (issue #101) — czeka na akceptację screenshotów HITL |
-| 7 | Podstrony produktowe (8) | Podejście hybrydowe, decyzja o wspólnym layoucie przy 3+ zbiegłych | Do zrobienia |
+| 7 | Podstrony produktowe (8) | Podejście hybrydowe, decyzja o wspólnym layoucie przy 3+ zbiegłych | Zaimplementowana (issues #102, #103) — decyzja hybrydy: wspólny layout (`ProductPageLayout`); czeka na akceptację screenshotów HITL |
 | 8 | Strony informacyjne | About, Contact, FAQ, Privacy, Terms, Products, NotFound | Do zrobienia |
 | 9 | Gry | PlayGame/GamePlayer — szata bez zmian logicznych | Do zrobienia |
 | 10 | Hook meta stron | Per-page `<title>` + meta description | Do zrobienia |
@@ -86,3 +86,72 @@ Uwagi:
   (wersja loga na jasne tła albo ciemny chip pod logo).
 - Stare sekcje (Features i dalej) renderują się na nowej bazie w starym stylu —
   oczekiwane; restylizacja od fazy 3.
+
+## Decyzja hybrydy produktowej (punkt decyzyjny po 3. stronie — issue #102)
+
+**Decyzja: strony zbiegły do identycznego szkieletu → faza 6 (#103) wyodrębnia
+wspólny layout produktowy.** Data: 2026-12-16.
+
+Po restylizacji ExSize, Wspólniak i ADM-CLI wszystkie trzy strony mają dokładnie
+ten sam szkielet, różni się wyłącznie treść sekcji:
+
+1. **Nagłówek produktu** — chip z ikoną (16×16, `bg-creu-surface-raised`,
+   podniesienie `--creu-raise`), `<h1>` z nazwą, tagline (Text muted, max-w-2xl,
+   wyśrodkowany).
+2. **Karta CTA** — Card `variant="raised"` z nagłówkiem h2, opisem i przyciskami
+   (`creu-button--accent` primary / `--bordered` secondary); stopka z dopiskiem
+   (Note/Text) opcjonalna.
+3. **Sekcje treści** — nagłówki h2 (`text-3xl sm:text-4xl`, wyśrodkowane) +
+   siatki kart `variant="bordered"` (CardHeader z ikoną leading + CardBody z
+   Text muted); szerokie karty zbiorcze (Key Features, What's Inside, Built With)
+   z wierszami „ikona + tytuł + opis".
+
+Różnice między stronami są wyłącznie zawartościowe (liczba i kształt sekcji,
+liczba przycisków CTA 1–3, dopiski), więc wspólny layout przyjmujący
+nagłówek/CTA jako propsy i sekcje jako `children` pokrywa wszystkie strony bez
+wyjątków specjalnych.
+
+**Nowe elementy szkieletu wymagające akceptacji HITL** (jedyne zmiany wobec
+„treść i linki bez zmian"):
+- Wspólniak dostał kartę CTA (nie miał jej w ogóle) — cel
+  `https://wspolniak.com` pochodzi z kafelka na /products (openLink), nie jest
+  wymyślony; jedyny nowy tekst na stronach: „Open Wspolniak" / „Your family
+  space lives at wspolniak.com."
+- ADM-CLI dostał ikonę w nagłówku (IconTerminal) — wcześniej nie miał ikony,
+  a szkielet wymaga ikony na każdej stronie.
+- Artefakty tekstów EgraTor („IconDownload EgraTor", „IconKeyboard Shortcuts",
+  „Generate QR IconCode", „IconHome") pozostawione verbatim — poprawa treści
+  jest poza zakresem fazy; do osobnej decyzji ownera.
+
+**Przebudowa układu stron produktowych (decyzja ownera, 2026-12-16, po pierwszej
+wersji):** owner poprosił o „kompletne inne rozmieszczenie treści" (przebieg
+unslop) i o navbar, który po przescrolowaniu zostaje pod sufitem z małym logo
+po lewej. Wdrożone:
+- Hero stron produktowych: asymetryczny split — po lewej chip z ikoną, h1 i
+  tagline, po prawej panel akcji (Card raised: nagłówek CTA, opis, przyciski
+  pionowo pełnej szerokości, dopisek). EgraTor wstawia tam swój dynamiczny
+  panel pobierania (`heroPanel`).
+- Sekcje: nagłówki po lewej z hairline (border-b) i dekoracyjnym mono indeksem
+  („01", „02", aria-hidden) — komponent `ProductSection`; koniec z pełnym
+  wyśrodkowaniem.
+- Akcent budżetowo: tylko przyciski primary, ikona produktu w hero i karta
+  SizePass (raised); ikony treściowe → `text-creu-fg-muted`.
+- Listy „ikona+tytuł+opis" wyszły z kart na tło sekcji (Key Features,
+  What's Inside, Built With, Built For, Browser Features, Privacy & Safety).
+- „Follow the development" (umux, klepai) — poziomy pas: treść po lewej,
+  przycisk po prawej.
+- Navbar: sticky na wszystkich breakpointach; po przescrolowaniu logo kurczy
+  się z h-40/md:h-48 do kompaktowego h-12 (48px) po lewej (dwie korekty
+  ownera: najpierw znikanie, potem „trochę większe" — finalnie h-12).
+- Kontrakt testowy layoutu bez zmian: jeden h1, hrefy CTA 1:1, sekcje jako
+  children, `ProductSection` z indeksem aria-hidden.
+
+**Logotypy produktów na stronach produktowych (decyzja ownera, 2026-12-16):**
+rzeczywiste loga (z repo produktów i ich stron, folder `public/images/logos/`)
+w chipie nad h1 zamiast ikon Tabler; kafelki na /products bez zmian (wcześniejsza
+zmiana cofnięta). Warianty pod motyw: ADM-CLI (ikon-trans / icon-light-trans)
+i Creu (logo-trans / logo-light-trans) przełączane klasami `logo-theme-*`
+z `data-theme`; umux i klepai mają ciemne kafelki ikon (jeden wariant),
+ExSize i Wspolniak — favicony 256×256 ze swoich stron, EgraTor — logo z
+prywatnego repo `egrator` (Assets/egrator-logo.png). Logotypy dekoracyjne
+(alt="", aria-hidden) — nazwę czyta h1.

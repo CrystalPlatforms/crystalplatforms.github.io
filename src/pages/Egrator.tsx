@@ -1,7 +1,26 @@
-import { cn } from '../utils/helpers'
-import { glowAnimation } from '../utils/game-effects'
-import { IconBolt, IconBook, IconBookmark, IconBrandGithub, IconCode, IconDatabase, IconDownload, IconFileText, IconFolder, IconKey, IconLayoutDashboard, IconLink, IconPrinter, IconPuzzle, IconQrcode, IconSettings, IconShare, IconWorld } from '@tabler/icons-react'
 import { useState, useEffect } from 'react'
+import {
+  IconBolt,
+  IconBook,
+  IconBookmark,
+  IconBrandGithub,
+  IconCode,
+  IconDatabase,
+  IconDownload,
+  IconFileText,
+  IconFolder,
+  IconKey,
+  IconLayoutDashboard,
+  IconLink,
+  IconPrinter,
+  IconPuzzle,
+  IconQrcode,
+  IconSettings,
+  IconShare,
+  IconWorld,
+} from '@tabler/icons-react'
+import { Card, CardBody, CardHeader, Heading, Kbd, Text } from '@crystalplatforms/creu'
+import { ProductPageLayout, ProductSection } from '../components/products/ProductPageLayout'
 
 // GitHub repository owner and name
 const GITHUB_REPO_OWNER = 'CrystalPlatforms'
@@ -17,6 +36,96 @@ interface GitHubRelease {
     size: number
   }>
   html_url: string
+}
+
+// Nieaktywne przyciski pobierania — stan z przed fazy (logika i zachowanie bez zmian).
+const disabledButtonClass =
+  'creu-button creu-button--bordered cursor-not-allowed opacity-50 disabled:pointer-events-none'
+
+/**
+ * EgraTor Browser w szacie Creu (faza podstron produktowych — issue #103).
+ * Logika pobierania release'ów z API GitHuba bez zmian (ten sam fetch, te same
+ * stany loading/release/fallback, przyciski nadal nieaktywne jak przed fazą).
+ * Treść — w tym nagłówki będące artefaktami („IconDownload EgraTor",
+ * „IconKeyboard Shortcuts") — zostawiona verbatim, poprawa poza zakresem fazy.
+ * Dynamiczny panel pobierania pełni rolę panelu hero (heroPanel).
+ */
+function DownloadPanel({
+  latestRelease,
+  loading,
+}: {
+  latestRelease: GitHubRelease | null
+  loading: boolean
+}) {
+  return (
+    <Card variant="raised" className="h-full w-full">
+      <CardBody className="flex h-full flex-col gap-4">
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-creu-border bg-creu-surface-raised shadow-[var(--creu-raise)]">
+          <IconDownload aria-hidden="true" className="h-6 w-6 text-creu-accent" />
+        </div>
+        <Heading level={2} className="text-xl sm:text-2xl">
+          IconDownload EgraTor
+        </Heading>
+
+        {loading ? (
+          <Text tone="muted">Checking for available versions...</Text>
+        ) : latestRelease ? (
+          <div className="space-y-4">
+            <div>
+              <Text tone="muted">
+                Latest version:{' '}
+                <span className="font-bold text-creu-fg">{latestRelease.tag_name}</span>
+              </Text>
+              <Text tone="muted" className="mt-1 text-sm">
+                Published: {new Date(latestRelease.published_at).toLocaleDateString('en-US')}
+              </Text>
+            </div>
+
+            {latestRelease.assets.length > 0 ? (
+              <div className="space-y-2">
+                {latestRelease.assets.map((asset, index) => (
+                  <button
+                    key={index}
+                    disabled
+                    className={`${disabledButtonClass} w-full justify-between p-4 text-left`}
+                  >
+                    <span className="flex items-center gap-3">
+                      <IconDownload aria-hidden="true" className="h-5 w-5" />
+                      <span>
+                        <span className="block font-semibold">{asset.name}</span>
+                        <span className="block text-sm opacity-70">{formatFileSize(asset.size)}</span>
+                      </span>
+                    </span>
+                    <IconDownload aria-hidden="true" className="h-5 w-5" />
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <button disabled className={`${disabledButtonClass} px-6 py-3`}>
+                View All Releases
+              </button>
+            )}
+          </div>
+        ) : (
+          <div className="space-y-4">
+            <Text tone="muted">Failed to load release information</Text>
+            <button disabled className={`${disabledButtonClass} px-6 py-3`}>
+              <IconBrandGithub aria-hidden="true" className="h-5 w-5" />
+              View Releases on GitHub
+            </button>
+          </div>
+        )}
+      </CardBody>
+    </Card>
+  )
+}
+
+function formatFileSize(bytes: number) {
+  if (bytes === 0) return '0 Bytes'
+  const k = 1024
+  const sizes = ['Bytes', 'KB', 'MB', 'GB']
+  const i = Math.floor(Math.log(bytes) / Math.log(k))
+  return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i]
 }
 
 export function Egrator() {
@@ -43,400 +152,273 @@ export function Egrator() {
     fetchLatestRelease()
   }, [])
 
-  const formatFileSize = (bytes: number) => {
-    if (bytes === 0) return '0 Bytes'
-    const k = 1024
-    const sizes = ['Bytes', 'KB', 'MB', 'GB']
-    const i = Math.floor(Math.log(bytes) / Math.log(k))
-    return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i]
-  }
-
   return (
-    <div className="min-h-screen bg-gray-900">
-      <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="max-w-4xl mx-auto">
-          {/* Header */}
-          <div className="text-center mb-12">
-            <div className="flex justify-center mb-4">
-              <div className={cn(
-                "p-4 rounded-xl",
-                "bg-gradient-to-br from-indigo-600 to-purple-600",
-                "shadow-lg shadow-indigo-500/30"
-              )}>
-                <IconWorld aria-hidden="true" className="h-12 w-12 text-white" />
-              </div>
-            </div>
-            <h1 className={cn(
-              "text-4xl sm:text-5xl font-bold mb-4",
-              "bg-clip-text text-transparent",
-              "bg-gradient-to-r from-indigo-400 to-purple-400",
-              glowAnimation
-            )}>
-              EgraTor Browser
-            </h1>
-            <p className={cn(
-              "text-indigo-300 text-lg",
-              "max-w-2xl mx-auto"
-            )}>
-              Modern web browser built on Electron and Chromium with neumorphism design
-            </p>
-          </div>
-
-          {/* IconDownload Section */}
-          <div className={cn(
-            "bg-gradient-to-b from-indigo-900/50 to-purple-900/50",
-            "rounded-xl p-8 mb-12",
-            "border border-indigo-500/30",
-            "shadow-lg shadow-indigo-500/20",
-            "text-center"
-          )}>
-            <div className="flex justify-center mb-4">
-              <IconDownload aria-hidden="true" className="h-12 w-12 text-indigo-400" />
-            </div>
-            <h2 className={cn(
-              "text-3xl font-bold mb-4",
-              "bg-gradient-to-r from-indigo-400 to-purple-400",
-              "bg-clip-text text-transparent"
-            )}>
-              IconDownload EgraTor
-            </h2>
-            
-            {loading ? (
-              <p className="text-indigo-300">Checking for available versions...</p>
-            ) : latestRelease ? (
-              <div className="space-y-4">
+    <ProductPageLayout
+      logo="/images/logos/egrator-icon.png"
+      title="EgraTor Browser"
+      tagline="Modern web browser built on Electron and Chromium with neumorphism design"
+      heroPanel={<DownloadPanel latestRelease={latestRelease} loading={loading} />}
+    >
+      {/* Left Panel - Categories / Right Panel - Tools */}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <Card variant="bordered" className="h-full">
+          <CardHeader
+            leading={<IconFolder aria-hidden="true" className="h-6 w-6 text-creu-fg-muted" />}
+            title="Left Panel - Categories"
+            titleAs="h2"
+            className="mb-4"
+          />
+          <CardBody>
+            <ul className="space-y-3">
+              <li className="flex items-start gap-3">
+                <IconFolder aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-creu-fg-muted" />
                 <div>
-                  <p className="text-indigo-300 mb-2">
-                    Latest version: <span className="text-indigo-200 font-bold">{latestRelease.tag_name}</span>
-                  </p>
-                  <p className="text-indigo-400 text-sm mb-4">
-                    Published: {new Date(latestRelease.published_at).toLocaleDateString('en-US')}
-                  </p>
+                  <p className="font-medium text-creu-fg">Categories</p>
+                  <Text tone="muted" className="text-sm">
+                    IconHome, Work, Entertainment, Social (can add custom ones)
+                  </Text>
                 </div>
-                
-                {latestRelease.assets.length > 0 ? (
-                  <div className="space-y-3">
-                    {latestRelease.assets.map((asset, index) => (
-                      <button
-                        key={index}
-                        disabled
-                        className={cn(
-                          "block p-4 rounded-lg w-full",
-                          "bg-gray-700",
-                          "text-gray-400 font-medium",
-                          "transition-all duration-300",
-                          "shadow-lg",
-                          "flex items-center justify-between",
-                          "cursor-not-allowed opacity-50"
-                        )}
-                      >
-                        <div className="flex items-center space-x-3">
-                          <IconDownload aria-hidden="true" className="h-5 w-5" />
-                          <div className="text-left">
-                            <p className="font-semibold">{asset.name}</p>
-                            <p className="text-sm text-gray-500">{formatFileSize(asset.size)}</p>
-                          </div>
-                        </div>
-                        <IconDownload aria-hidden="true" className="h-5 w-5" />
-                      </button>
-                    ))}
-                  </div>
-                ) : (
-                  <button
-                    disabled
-                    className={cn(
-                      "inline-block px-6 py-3 rounded-lg",
-                      "bg-gray-700",
-                      "text-gray-400 font-medium",
-                      "transition-all duration-300",
-                      "shadow-lg",
-                      "cursor-not-allowed opacity-50"
-                    )}
-                  >
-                    View All Releases
-                  </button>
-                )}
-              </div>
-            ) : (
-              <div className="space-y-4">
-                <p className="text-indigo-300 mb-4">
-                  Failed to load release information
-                </p>
-                <button
-                  disabled
-                  className={cn(
-                    "inline-flex items-center space-x-2 px-6 py-3 rounded-lg",
-                    "bg-gray-700",
-                    "text-gray-400 font-medium",
-                    "transition-all duration-300",
-                    "shadow-lg",
-                    "cursor-not-allowed opacity-50"
-                  )}
-                >
-                  <IconBrandGithub aria-hidden="true" className="h-5 w-5" />
-                  <span>View Releases on GitHub</span>
-                </button>
-              </div>
-            )}
-          </div>
-
-          {/* Main Features Section */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-            {/* Left Panel - Categories */}
-            <div className={cn(
-              "bg-gradient-to-b from-indigo-900/50 to-purple-900/50",
-              "rounded-xl p-6",
-              "border border-indigo-500/30",
-              "shadow-lg shadow-indigo-500/20"
-            )}>
-              <h2 className={cn(
-                "text-2xl font-bold mb-4",
-                "bg-gradient-to-r from-indigo-400 to-purple-400",
-                "bg-clip-text text-transparent"
-              )}>
-                Left Panel - Categories
-              </h2>
-              <ul className="space-y-3">
-                <li className="flex items-start space-x-3">
-                  <IconFolder aria-hidden="true" className="h-5 w-5 text-indigo-400 mt-0.5" />
-                  <div>
-                    <p className="text-indigo-200 font-medium">Categories</p>
-                    <p className="text-indigo-300 text-sm">IconHome, Work, Entertainment, Social (can add custom ones)</p>
-                  </div>
-                </li>
-                <li className="flex items-start space-x-3">
-                  <IconWorld aria-hidden="true" className="h-5 w-5 text-indigo-400 mt-0.5" />
-                  <div>
-                    <p className="text-indigo-200 font-medium">Pages/Applications</p>
-                    <p className="text-indigo-300 text-sm">Rounded square icons as SVG graphics</p>
-                  </div>
-                </li>
-                <li className="flex items-start space-x-3">
-                  <IconLink aria-hidden="true" className="h-5 w-5 text-indigo-400 mt-0.5" />
-                  <div>
-                    <p className="text-indigo-200 font-medium">WEB</p>
-                    <p className="text-indigo-300 text-sm">Link to crystalgames.studio</p>
-                  </div>
-                </li>
-                <li className="flex items-start space-x-3">
-                  <IconSettings aria-hidden="true" className="h-5 w-5 text-indigo-400 mt-0.5" />
-                  <div>
-                    <p className="text-indigo-200 font-medium">Adding</p>
-                    <p className="text-indigo-300 text-sm">Ability to add custom categories and pages</p>
-                  </div>
-                </li>
-              </ul>
-            </div>
-
-            {/* Right Panel - Tools */}
-            <div className={cn(
-              "bg-gradient-to-b from-indigo-900/50 to-purple-900/50",
-              "rounded-xl p-6",
-              "border border-indigo-500/30",
-              "shadow-lg shadow-indigo-500/20"
-            )}>
-              <h2 className={cn(
-                "text-2xl font-bold mb-4",
-                "bg-gradient-to-r from-indigo-400 to-purple-400",
-                "bg-clip-text text-transparent"
-              )}>
-                Right Panel - Tools
-              </h2>
-              <div className="space-y-4">
+              </li>
+              <li className="flex items-start gap-3">
+                <IconWorld aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-creu-fg-muted" />
                 <div>
-                  <p className="text-indigo-200 font-medium mb-2">Tools:</p>
-                  <div className="grid grid-cols-2 gap-2 text-sm">
-                    <div className="flex items-center space-x-2 text-indigo-300">
-                      <IconBolt aria-hidden="true" className="h-4 w-4" />
-                      <span>AI Assistant</span>
-                    </div>
-                    <div className="flex items-center space-x-2 text-indigo-300">
-                      <IconKey aria-hidden="true" className="h-4 w-4" />
-                      <span>Password Manager</span>
-                    </div>
-                    <div className="flex items-center space-x-2 text-indigo-300">
-                      <IconBookmark aria-hidden="true" className="h-4 w-4" />
-                      <span>Bookmarks</span>
-                    </div>
-                    <div className="flex items-center space-x-2 text-indigo-300">
-                      <IconDownload aria-hidden="true" className="h-4 w-4" />
-                      <span>Downloads</span>
-                    </div>
-                    <div className="flex items-center space-x-2 text-indigo-300">
-                      <IconFileText aria-hidden="true" className="h-4 w-4" />
-                      <span>Notes</span>
-                    </div>
-                    <div className="flex items-center space-x-2 text-indigo-300">
-                      <IconLayoutDashboard aria-hidden="true" className="h-4 w-4" />
-                      <span>Split and dock</span>
-                    </div>
-                    <div className="flex items-center space-x-2 text-indigo-300">
-                      <IconPuzzle aria-hidden="true" className="h-4 w-4" />
-                      <span>Extensions</span>
-                    </div>
-                    <div className="flex items-center space-x-2 text-indigo-300">
-                      <IconDatabase aria-hidden="true" className="h-4 w-4" />
-                      <span>Other Data</span>
-                    </div>
-                  </div>
+                  <p className="font-medium text-creu-fg">Pages/Applications</p>
+                  <Text tone="muted" className="text-sm">
+                    Rounded square icons as SVG graphics
+                  </Text>
                 </div>
+              </li>
+              <li className="flex items-start gap-3">
+                <IconLink aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-creu-fg-muted" />
                 <div>
-                  <p className="text-indigo-200 font-medium mb-2">Actions:</p>
-                  <div className="grid grid-cols-2 gap-2 text-sm">
-                    <div className="flex items-center space-x-2 text-indigo-300">
-                      <IconPrinter aria-hidden="true" className="h-4 w-4" />
-                      <span>Print</span>
-                    </div>
-                    <div className="flex items-center space-x-2 text-indigo-300">
-                      <IconQrcode aria-hidden="true" className="h-4 w-4" />
-                      <span>Generate QR IconCode</span>
-                    </div>
-                    <div className="flex items-center space-x-2 text-indigo-300">
-                      <IconShare aria-hidden="true" className="h-4 w-4" />
-                      <span>Send/Share</span>
-                    </div>
-                    <div className="flex items-center space-x-2 text-indigo-300">
-                      <IconBook aria-hidden="true" className="h-4 w-4" />
-                      <span>Reader Mode</span>
-                    </div>
-                    <div className="flex items-center space-x-2 text-indigo-300">
-                      <IconLink aria-hidden="true" className="h-4 w-4" />
-                      <span>Copy URL</span>
-                    </div>
-                    <div className="flex items-center space-x-2 text-indigo-300">
-                      <IconCode aria-hidden="true" className="h-4 w-4" />
-                      <span>Dev Mode</span>
-                    </div>
+                  <p className="font-medium text-creu-fg">WEB</p>
+                  <Text tone="muted" className="text-sm">
+                    Link to crystalgames.studio
+                  </Text>
+                </div>
+              </li>
+              <li className="flex items-start gap-3">
+                <IconSettings aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-creu-fg-muted" />
+                <div>
+                  <p className="font-medium text-creu-fg">Adding</p>
+                  <Text tone="muted" className="text-sm">
+                    Ability to add custom categories and pages
+                  </Text>
+                </div>
+              </li>
+            </ul>
+          </CardBody>
+        </Card>
+
+        <Card variant="bordered" className="h-full">
+          <CardHeader
+            leading={<IconLayoutDashboard aria-hidden="true" className="h-6 w-6 text-creu-fg-muted" />}
+            title="Right Panel - Tools"
+            titleAs="h2"
+            className="mb-4"
+          />
+          <CardBody>
+            <div className="space-y-4">
+              <div>
+                <p className="font-medium text-creu-fg">Tools:</p>
+                <div className="mt-2 grid grid-cols-2 gap-2">
+                  <div className="flex items-center gap-2">
+                    <IconBolt aria-hidden="true" className="h-4 w-4 shrink-0 text-creu-fg-muted" />
+                    <Text tone="muted" className="text-sm">
+                      AI Assistant
+                    </Text>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <IconKey aria-hidden="true" className="h-4 w-4 shrink-0 text-creu-fg-muted" />
+                    <Text tone="muted" className="text-sm">
+                      Password Manager
+                    </Text>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <IconBookmark aria-hidden="true" className="h-4 w-4 shrink-0 text-creu-fg-muted" />
+                    <Text tone="muted" className="text-sm">
+                      Bookmarks
+                    </Text>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <IconDownload aria-hidden="true" className="h-4 w-4 shrink-0 text-creu-fg-muted" />
+                    <Text tone="muted" className="text-sm">
+                      Downloads
+                    </Text>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <IconFileText aria-hidden="true" className="h-4 w-4 shrink-0 text-creu-fg-muted" />
+                    <Text tone="muted" className="text-sm">
+                      Notes
+                    </Text>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <IconLayoutDashboard aria-hidden="true" className="h-4 w-4 shrink-0 text-creu-fg-muted" />
+                    <Text tone="muted" className="text-sm">
+                      Split and dock
+                    </Text>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <IconPuzzle aria-hidden="true" className="h-4 w-4 shrink-0 text-creu-fg-muted" />
+                    <Text tone="muted" className="text-sm">
+                      Extensions
+                    </Text>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <IconDatabase aria-hidden="true" className="h-4 w-4 shrink-0 text-creu-fg-muted" />
+                    <Text tone="muted" className="text-sm">
+                      Other Data
+                    </Text>
                   </div>
                 </div>
               </div>
+              <div>
+                <p className="font-medium text-creu-fg">Actions:</p>
+                <div className="mt-2 grid grid-cols-2 gap-2">
+                  <div className="flex items-center gap-2">
+                    <IconPrinter aria-hidden="true" className="h-4 w-4 shrink-0 text-creu-fg-muted" />
+                    <Text tone="muted" className="text-sm">
+                      Print
+                    </Text>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <IconQrcode aria-hidden="true" className="h-4 w-4 shrink-0 text-creu-fg-muted" />
+                    <Text tone="muted" className="text-sm">
+                      Generate QR IconCode
+                    </Text>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <IconShare aria-hidden="true" className="h-4 w-4 shrink-0 text-creu-fg-muted" />
+                    <Text tone="muted" className="text-sm">
+                      Send/Share
+                    </Text>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <IconBook aria-hidden="true" className="h-4 w-4 shrink-0 text-creu-fg-muted" />
+                    <Text tone="muted" className="text-sm">
+                      Reader Mode
+                    </Text>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <IconLink aria-hidden="true" className="h-4 w-4 shrink-0 text-creu-fg-muted" />
+                    <Text tone="muted" className="text-sm">
+                      Copy URL
+                    </Text>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <IconCode aria-hidden="true" className="h-4 w-4 shrink-0 text-creu-fg-muted" />
+                    <Text tone="muted" className="text-sm">
+                      Dev Mode
+                    </Text>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </CardBody>
+        </Card>
+      </div>
+
+      {/* Browser Features */}
+      <ProductSection index="01" title="Browser Features">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-2">
+          <div className="flex items-start gap-3">
+            <IconLayoutDashboard aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-creu-fg-muted" />
+            <div>
+              <p className="font-medium text-creu-fg">Tabs</p>
+              <Text tone="muted" className="text-sm">
+                Tab system with ability to add/close tabs
+              </Text>
             </div>
           </div>
-
-          {/* Browser Features */}
-          <div className={cn(
-            "bg-gradient-to-b from-indigo-900/50 to-purple-900/50",
-            "rounded-xl p-6 mb-12",
-            "border border-indigo-500/30",
-            "shadow-lg shadow-indigo-500/20"
-          )}>
-            <h2 className={cn(
-              "text-2xl font-bold mb-4",
-              "bg-gradient-to-r from-indigo-400 to-purple-400",
-              "bg-clip-text text-transparent"
-            )}>
-              Browser Features
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="flex items-start space-x-3">
-                <IconLayoutDashboard aria-hidden="true" className="h-5 w-5 text-indigo-400 mt-0.5" />
-                <div>
-                  <p className="text-indigo-200 font-medium">Tabs</p>
-                  <p className="text-indigo-300 text-sm">Tab system with ability to add/close tabs</p>
-                </div>
-              </div>
-              <div className="flex items-start space-x-3">
-                <IconWorld aria-hidden="true" className="h-5 w-5 text-indigo-400 mt-0.5" />
-                <div>
-                  <p className="text-indigo-200 font-medium">Navigation</p>
-                  <p className="text-indigo-300 text-sm">URL bar with automatic search recognition</p>
-                </div>
-              </div>
-              <div className="flex items-start space-x-3">
-                <IconBolt aria-hidden="true" className="h-5 w-5 text-indigo-400 mt-0.5" />
-                <div>
-                  <p className="text-indigo-200 font-medium">IconKeyboard Shortcuts</p>
-                  <p className="text-indigo-300 text-sm">Ctrl+T, Ctrl+W, Ctrl+R, Ctrl+L, F12</p>
-                </div>
-              </div>
-              <div className="flex items-start space-x-3">
-                <IconDatabase aria-hidden="true" className="h-5 w-5 text-indigo-400 mt-0.5" />
-                <div>
-                  <p className="text-indigo-200 font-medium">Data Storage</p>
-                  <p className="text-indigo-300 text-sm">Automatic saving of settings and data</p>
-                </div>
-              </div>
+          <div className="flex items-start gap-3">
+            <IconWorld aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-creu-fg-muted" />
+            <div>
+              <p className="font-medium text-creu-fg">Navigation</p>
+              <Text tone="muted" className="text-sm">
+                URL bar with automatic search recognition
+              </Text>
             </div>
           </div>
-
-          {/* IconKeyboard Shortcuts */}
-          <div className={cn(
-            "bg-gradient-to-b from-indigo-900/50 to-purple-900/50",
-            "rounded-xl p-6 mb-12",
-            "border border-indigo-500/30",
-            "shadow-lg shadow-indigo-500/20"
-          )}>
-            <h2 className={cn(
-              "text-2xl font-bold mb-4",
-              "bg-gradient-to-r from-indigo-400 to-purple-400",
-              "bg-clip-text text-transparent"
-            )}>
-              IconKeyboard Shortcuts
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <div className="flex items-center justify-between p-3 rounded-lg bg-gray-800/50">
-                <span className="text-indigo-300">Ctrl+T</span>
-                <span className="text-indigo-200">New Tab</span>
-              </div>
-              <div className="flex items-center justify-between p-3 rounded-lg bg-gray-800/50">
-                <span className="text-indigo-300">Ctrl+W</span>
-                <span className="text-indigo-200">Close Tab</span>
-              </div>
-              <div className="flex items-center justify-between p-3 rounded-lg bg-gray-800/50">
-                <span className="text-indigo-300">Ctrl+R</span>
-                <span className="text-indigo-200">Refresh Page</span>
-              </div>
-              <div className="flex items-center justify-between p-3 rounded-lg bg-gray-800/50">
-                <span className="text-indigo-300">Ctrl+L</span>
-                <span className="text-indigo-200">Focus URL Bar</span>
-              </div>
-              <div className="flex items-center justify-between p-3 rounded-lg bg-gray-800/50">
-                <span className="text-indigo-300">F12</span>
-                <span className="text-indigo-200">Open/Close DevTools</span>
-              </div>
+          <div className="flex items-start gap-3">
+            <IconBolt aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-creu-fg-muted" />
+            <div>
+              <p className="font-medium text-creu-fg">IconKeyboard Shortcuts</p>
+              <Text tone="muted" className="text-sm">
+                Ctrl+T, Ctrl+W, Ctrl+R, Ctrl+L, F12
+              </Text>
             </div>
           </div>
-
-          {/* Technologies */}
-          <div className={cn(
-            "bg-gradient-to-b from-indigo-900/50 to-purple-900/50",
-            "rounded-xl p-6",
-            "border border-indigo-500/30",
-            "shadow-lg shadow-indigo-500/20"
-          )}>
-            <h2 className={cn(
-              "text-2xl font-bold mb-4",
-              "bg-gradient-to-r from-indigo-400 to-purple-400",
-              "bg-clip-text text-transparent"
-            )}>
-              Technologies
-            </h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div className="text-center p-4 rounded-lg bg-gray-800/50">
-                <IconCode aria-hidden="true" className="h-8 w-8 text-indigo-400 mx-auto mb-2" />
-                <p className="text-indigo-200 font-medium">Electron</p>
-                <p className="text-indigo-300 text-sm">Desktop framework</p>
-              </div>
-              <div className="text-center p-4 rounded-lg bg-gray-800/50">
-                <IconWorld aria-hidden="true" className="h-8 w-8 text-indigo-400 mx-auto mb-2" />
-                <p className="text-indigo-200 font-medium">Chromium</p>
-                <p className="text-indigo-300 text-sm">Browser engine</p>
-              </div>
-              <div className="text-center p-4 rounded-lg bg-gray-800/50">
-                <IconLayoutDashboard aria-hidden="true" className="h-8 w-8 text-indigo-400 mx-auto mb-2" />
-                <p className="text-indigo-200 font-medium">Neumorphism</p>
-                <p className="text-indigo-300 text-sm">UI style</p>
-              </div>
-              <div className="text-center p-4 rounded-lg bg-gray-800/50">
-                <IconDatabase aria-hidden="true" className="h-8 w-8 text-indigo-400 mx-auto mb-2" />
-                <p className="text-indigo-200 font-medium">electron-store</p>
-                <p className="text-indigo-300 text-sm">Data storage</p>
-              </div>
+          <div className="flex items-start gap-3">
+            <IconDatabase aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-creu-fg-muted" />
+            <div>
+              <p className="font-medium text-creu-fg">Data Storage</p>
+              <Text tone="muted" className="text-sm">
+                Automatic saving of settings and data
+              </Text>
             </div>
           </div>
         </div>
-      </main>
-    </div>
+      </ProductSection>
+
+      {/* IconKeyboard Shortcuts */}
+      <ProductSection index="02" title="IconKeyboard Shortcuts">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+          <div className="flex items-center justify-between rounded-lg bg-creu-surface-inset px-4 py-3">
+            <Kbd>Ctrl+T</Kbd>
+            <Text tone="muted">New Tab</Text>
+          </div>
+          <div className="flex items-center justify-between rounded-lg bg-creu-surface-inset px-4 py-3">
+            <Kbd>Ctrl+W</Kbd>
+            <Text tone="muted">Close Tab</Text>
+          </div>
+          <div className="flex items-center justify-between rounded-lg bg-creu-surface-inset px-4 py-3">
+            <Kbd>Ctrl+R</Kbd>
+            <Text tone="muted">Refresh Page</Text>
+          </div>
+          <div className="flex items-center justify-between rounded-lg bg-creu-surface-inset px-4 py-3">
+            <Kbd>Ctrl+L</Kbd>
+            <Text tone="muted">Focus URL Bar</Text>
+          </div>
+          <div className="flex items-center justify-between rounded-lg bg-creu-surface-inset px-4 py-3">
+            <Kbd>F12</Kbd>
+            <Text tone="muted">Open/Close DevTools</Text>
+          </div>
+        </div>
+      </ProductSection>
+
+      {/* Technologies */}
+      <ProductSection index="03" title="Technologies">
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+          <div className="rounded-lg bg-creu-surface-inset p-4">
+            <IconCode aria-hidden="true" className="mb-2 h-6 w-6 text-creu-fg-muted" />
+            <p className="font-medium text-creu-fg">Electron</p>
+            <Text tone="muted" className="text-sm">
+              Desktop framework
+            </Text>
+          </div>
+          <div className="rounded-lg bg-creu-surface-inset p-4">
+            <IconWorld aria-hidden="true" className="mb-2 h-6 w-6 text-creu-fg-muted" />
+            <p className="font-medium text-creu-fg">Chromium</p>
+            <Text tone="muted" className="text-sm">
+              Browser engine
+            </Text>
+          </div>
+          <div className="rounded-lg bg-creu-surface-inset p-4">
+            <IconLayoutDashboard aria-hidden="true" className="mb-2 h-6 w-6 text-creu-fg-muted" />
+            <p className="font-medium text-creu-fg">Neumorphism</p>
+            <Text tone="muted" className="text-sm">
+              UI style
+            </Text>
+          </div>
+          <div className="rounded-lg bg-creu-surface-inset p-4">
+            <IconDatabase aria-hidden="true" className="mb-2 h-6 w-6 text-creu-fg-muted" />
+            <p className="font-medium text-creu-fg">electron-store</p>
+            <Text tone="muted" className="text-sm">
+              Data storage
+            </Text>
+          </div>
+        </div>
+      </ProductSection>
+    </ProductPageLayout>
   )
 }
-

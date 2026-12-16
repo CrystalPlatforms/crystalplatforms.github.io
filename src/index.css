@@ -49,3 +49,23 @@ body {
     background-position: 200% 50%;
   }
 }
+
+/* Logotypy produktów zależne od motywu — data-theme ustawia bootstrap w
+   index.html przed pierwszym malowaniem, więc przełączenie jest bez FOUC.
+   Białe kreski logotypów znikają na jasnym tle, więc ADM-CLI i Creu mają
+   osobne warianty (logoDark / logoLight w Products.tsx). */
+.logo-theme-dark {
+  display: inline-block;
+}
+
+.logo-theme-light {
+  display: none;
+}
+
+[data-theme='light'] .logo-theme-dark {
+  display: none;
+}
+
+[data-theme='light'] .logo-theme-light {
+  display: inline-block;
+}

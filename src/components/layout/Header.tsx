@@ -6,6 +6,7 @@ import { Link } from 'react-router'
 import { Drawer, useCreuTheme } from '@crystalplatforms/creu'
 import { CREU_THEME_STORAGE_KEY, applyResolvedTheme, type CreuThemeMode } from '../../theme/creu-theme'
 import { ThemeToggle } from './ThemeToggle'
+import { cn } from '../../utils/helpers'
 
 const navIconMap: Record<string, ComponentType<{ className?: string }>> = {
   'Home': IconHome,
@@ -107,16 +108,19 @@ export function Header() {
   )
 
   return (
-    <header className="relative z-50 bg-creu-bg md:sticky md:top-0">
+    <header className="sticky top-0 z-50 bg-creu-bg">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between py-2">
           <Link to="/" className="flex items-center overflow-hidden">
             <img
               src="/images/CrystalLogo.png"
               alt="CrystalPlatforms"
-              className={`h-40 w-auto md:h-48 transition-all duration-300 ${
-                isScrolled ? 'md:h-0 md:opacity-0' : ''
-              }`}
+              // Po przescrolowaniu logo kurczy się do kompaktowego (48px) po
+              // lewej — pasek nawigacji zostaje pod sufitem i oddaje pion strony.
+              className={cn(
+                'h-40 w-auto md:h-48 transition-[height] duration-300',
+                isScrolled && 'h-12 md:h-12',
+              )}
             />
           </Link>
 
