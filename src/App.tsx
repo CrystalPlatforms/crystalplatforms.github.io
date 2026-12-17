@@ -19,10 +19,9 @@ import { AdmCli } from './pages/AdmCli'
 import { Umux } from './pages/Umux'
 import { Klepai } from './pages/Klepai'
 import { Creu } from './pages/Creu'
-import { About } from './pages/About'
 import { Privacy } from './pages/Privacy'
 import { Terms } from './pages/Terms'
-import { GameGuide } from './pages/GameGuide'
+import { GameGuide, GameGuidePage } from './pages/GameGuide'
 import { FAQ } from './pages/FAQ'
 import { Contact } from './pages/Contact'
 import { NotFound } from './pages/NotFound'
@@ -83,10 +82,12 @@ function Shell() {
         <Route path="/products/umux" element={<Umux />} />
         <Route path="/products/klepai" element={<Klepai />} />
         <Route path="/products/creu" element={<Creu />} />
-        <Route path="/about" element={<About />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />
         <Route path="/game-guide" element={<GameGuide />} />
+        <Route path="/game-guide/schools-out" element={<GameGuidePage game="schools-out" />} />
+        <Route path="/game-guide/coin-collector" element={<GameGuidePage game="coin-collector" />} />
+        <Route path="/game-guide/sprint-and-survive" element={<GameGuidePage game="sprint-and-survive" />} />
         <Route path="/faq" element={<FAQ />} />
         <Route path="/contact" element={<Contact />} />
         {/* Catch-all: każda nieznana trasa trafia na stronę 404. */}

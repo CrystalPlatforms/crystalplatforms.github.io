@@ -31,15 +31,21 @@ export interface ProductPageLayoutProps {
   icon?: ComponentType<{ className?: string }>
   /** Nazwa produktu — jedyny <h1> na stronie. */
   title: string
-  /** Tagline pod nazwą (może zawierać inline kod — Snippet). */
-  tagline: ReactNode
+  /** Tagline pod nazwą (może zawierać inline kod — Snippet). Opcjonalny —
+   * strony bez podtytułu (np. indeks guide'a) renderują samą nazwę. */
+  tagline?: ReactNode
   /** Panel akcji (otwórz/pobierz) w prawej kolumnie hero — statyczny. */
   cta?: ProductCta
   /** Zamiennik `cta`: własny panel w prawej kolumnie hero (EgraTor —
    * dynamiczny panel pobierania z API GitHuba). */
   heroPanel?: ReactNode
-  /** Sekcje treści strony (komponenty ProductSection). */
-  children: ReactNode
+  /** Cel i etykieta linku powrotnego na dole strony (domyślnie
+   * „Back to Products" → /products; podstrony guide'a wracają do indeksu). */
+  backHref?: string
+  backLabel?: string
+  /** Sekcje treści strony (komponenty ProductSection). Opcjonalne — indeksy
+   * bez sekcji (np. /game-guide) renderują sam hero. */
+  children?: ReactNode
 }
 
 // Uniwersalny rozmiar przycisków na stronach produktowych: wysokość 48px
@@ -140,6 +146,8 @@ export function ProductPageLayout({
   tagline,
   cta,
   heroPanel,
+  backHref = '/products',
+  backLabel = 'Back to Products',
   children,
 }: ProductPageLayoutProps) {
   return (
@@ -184,22 +192,25 @@ export function ProductPageLayout({
                 {title}
               </Heading>
             </div>
-            <div className="mt-4 max-w-xl">
-              <Text tone="muted" className="text-lg">
-                {tagline}
-              </Text>
-            </div>
+            {tagline && (
+              <div className="mt-4 max-w-xl">
+                <Text tone="muted" className="text-lg">
+                  {tagline}
+                </Text>
+              </div>
+            )}
           </header>
           <div className="w-full md:justify-self-end">{heroPanel ?? (cta && <CtaPanel cta={cta} />)}</div>
         </section>
 
         {/* Sekcje treści */}
-        <div className="space-y-16">{children}</div>
+        {children && <div className="space-y-16">{children}</div>}
 
-        {/* Back to Products — na każdej stronie produktu, mniejszy od przycisków akcji */}
+        {/* Link powrotny — domyślnie „Back to Products", podstrony mogą wracać
+            do własnego indeksu (np. Game Guide) */}
         <div className="mt-16 pb-16">
-          <Link to="/products" className={backLinkClass}>
-            <IconArrowLeft aria-hidden="true" className="h-4 w-4" /> Back to Products
+          <Link to={backHref} className={backLinkClass}>
+            <IconArrowLeft aria-hidden="true" className="h-4 w-4" /> {backLabel}
           </Link>
         </div>
       </Container>

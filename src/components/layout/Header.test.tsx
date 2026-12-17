@@ -17,7 +17,7 @@ const CONTENT = {
     navItems: [
       { text: 'Home', link: '/' },
       { text: 'Products', link: '/products' },
-      { text: 'About', link: '/about' },
+      { text: 'GitHub', link: 'https://github.com/CrystalPlatforms' },
       { text: 'Contact', link: '/contact' },
     ],
   },
@@ -187,8 +187,10 @@ describe('Header — nawigacja i cele linków (bez zmian wobec stanu sprzed fazy
 
     expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '#/')
     expect(screen.getByRole('link', { name: 'Products' })).toHaveAttribute('href', '#/products')
-    expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '#/about')
     expect(screen.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '#/contact')
+    // GitHub (w miejsce usuniętego About) jest linkiem zewnętrznym —
+    // jego cel, nowa karta i noopener pilnowane w teście poniżej.
+    expect(screen.queryByRole('link', { name: 'About' })).not.toBeInTheDocument()
   })
 
   it('link GitHub wskazuje organizację CrystalPlatforms w nowej karcie z noopener', async () => {

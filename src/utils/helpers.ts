@@ -10,6 +10,7 @@ import {
   IconDiamond,
   IconHeart,
   IconHelp,
+  IconLink,
   IconPackage,
   IconPlayerPlay,
   IconQuote,
@@ -47,6 +48,7 @@ const ICON_MAP: Record<string, TablerIcon> = {
   Twitter: IconBrandX, // link prowadzi na x.com — używamy brandu X
   Youtube: IconBrandYoutube,
   Github: IconBrandGithub,
+  'All services': IconLink, // crystal.taplink.site — lista wszystkich usług
   Zap: IconBolt,
 }
 

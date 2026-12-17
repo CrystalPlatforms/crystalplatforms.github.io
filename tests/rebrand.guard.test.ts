@@ -94,13 +94,7 @@ describe('Rebrand guard — CrystalPlatforms (Faza 1)', () => {
     })
   })
 
-  describe('legal/about pages', () => {
-    it('About.tsx uses "CrystalPlatforms" (no old display name)', () => {
-      const about = readFile('src/pages/About.tsx')
-      expect(about).toContain('CrystalPlatforms')
-      expect(about).not.toMatch(OLD_NAME)
-    })
-
+  describe('legal pages', () => {
     it('Terms.tsx uses "CrystalPlatforms" (no old display name)', () => {
       const terms = readFile('src/pages/Terms.tsx')
       expect(terms).toContain('CrystalPlatforms')
@@ -180,8 +174,12 @@ describe('Rebrand guard — pełne logo w nagłówku (Faza 2)', () => {
 describe('Rebrand guard — linki GitHub → CrystalPlatforms (Faza 3)', () => {
   describe('Header — link do profilu organizacji', () => {
     it('points to CrystalPlatforms (not the old CrystalGamesStudio org)', () => {
+      // GitHub w navbarze to pozycja navItems z treści (korekty ownera: About
+      // usunięte, GitHub w jego miejsce bez ikony) — link żyje w content.json.
+      const githubNavItem = content.header.navItems.find((item) => item.text === 'GitHub')
+      expect(githubNavItem).toBeDefined()
+      expect(githubNavItem?.link).toBe('https://github.com/CrystalPlatforms')
       const header = readFile('src/components/layout/Header.tsx')
-      expect(header).toContain('github.com/CrystalPlatforms')
       expect(header).not.toContain('github.com/CrystalGamesStudio')
     })
   })

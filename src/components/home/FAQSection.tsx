@@ -8,8 +8,11 @@ import { Accordion, AccordionItem, Container, Heading } from '@crystalplatforms/
  * wobec stanu sprzed fazy — wiele sekcji może być otwartych jednocześnie
  * (type="multiple"), treść 1:1 z content.json. Stary płaski format (items
  * bez categories) dalej obsługiwany.
+ *
+ * Nagłówek jest domyślnie h2 (sekcja strony głównej); osamotniona strona /faq
+ * podnosi go do h1 (headingLevel — issue #104), by mieć jedną hierarchię.
  */
-export function FAQSection() {
+export function FAQSection({ headingLevel = 2 }: { headingLevel?: 1 | 2 }) {
   const { faq } = useContentData() as ContentData
 
   if (!faq) return null
@@ -23,7 +26,7 @@ export function FAQSection() {
     <section className="bg-creu-bg">
       <Container maxWidth="md" padding="lg">
         <div className="py-12 sm:py-16">
-          <Heading level={2} className="text-center text-3xl sm:text-4xl">
+          <Heading level={headingLevel} className="text-center text-3xl sm:text-4xl">
             {faq.headline}
           </Heading>
 

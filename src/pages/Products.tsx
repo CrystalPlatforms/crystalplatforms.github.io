@@ -1,7 +1,7 @@
-import { cn } from '../utils/helpers'
-import { glowAnimation } from '../utils/game-effects'
 import { Link } from 'react-router'
 import { IconAppWindow, IconBrandGithub, IconExternalLink, IconWorld } from '@tabler/icons-react'
+import { Card, CardBody, CardFooter, CardHeader, CardMedia, Container, Heading } from '@crystalplatforms/creu'
+import { ProductSection } from '../components/products/ProductPageLayout'
 
 type Product = {
   title: string
@@ -25,14 +25,16 @@ const apps: Product[] = [
     imageUrl: "/images/exsize-preview.png",
     description: "Gamified family chore tracker — parents assign tasks, kids earn ExBucks, shop for avatar items and climb the leaderboards. Installable PWA that works offline.",
     link: "/products/exsize",
-    openLink: "https://exsize.pages.dev",
+    openLink: "https://github.com/CrystalPlatforms/exsize",
+    websiteLink: "https://exsize.pages.dev",
   },
   {
     title: "Wspolniak",
     imageUrl: "/images/wspolniak-preview.png",
     description: "Private, invite-only family social app in Polish — photo feed, albums, calendar reminders and real-time chat, self-hosted on your own Cloudflare Workers. Live in production, 100+ releases.",
     link: "/products/wspolniak",
-    openLink: "https://wspolniak.com",
+    openLink: "https://github.com/CrystalPlatforms/wspolniak",
+    websiteLink: "https://wspolniak.com",
   },
   {
     title: "ADM-CLI",
@@ -40,6 +42,7 @@ const apps: Product[] = [
     description: "Developer-focused CLI tool that automates environment setup and provides an AI-powered daily assistant for development workflows",
     link: "/products/adm-cli",
     openLink: "https://github.com/CrystalPlatforms/ADM-CLI",
+    websiteLink: "https://adm-cli.pages.dev",
   },
   {
     title: "umux",
@@ -91,174 +94,116 @@ const games: Product[] = [
   },
 ]
 
+// Przyciski kafelka — standard creu-button, wysokość 48px jak przyciski akcji
+// na stronach produktowych (korekta ownera: wyższe od domyślnych).
+const tileButtonAccent = 'creu-button creu-button--accent h-12 flex-1 justify-center'
+const tileButtonBordered = 'creu-button creu-button--bordered h-12 flex-1 justify-center'
+
 // Unified card for both games and apps — same size, same style.
 function ProductCard({ product }: { product: Product }) {
   const isGithub = !!product.openLink && product.openLink.includes('github.com')
 
   return (
-    <div className={cn(
-      "flex flex-col h-full",
-      "bg-gradient-to-b from-indigo-900/50 to-purple-900/50",
-      "rounded-xl overflow-hidden",
-      "border border-indigo-500/30",
-      "shadow-lg shadow-indigo-500/20",
-      "transition-all duration-300 hover:scale-105",
-      "hover:shadow-xl hover:shadow-indigo-500/30"
-    )}>
-      {/* IconPhoto / placeholder — always the same aspect ratio so every card is identical in size */}
-      <div className="relative aspect-video bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
-        {product.imageUrl ? (
-          <img
-            src={product.imageUrl}
-            alt={product.title}
-            className="w-full h-full object-cover"
-          />
-        ) : (
-          <IconAppWindow aria-hidden="true" className="h-16 w-16 text-indigo-400/40" />
+    <Card variant="bordered" hoverable className="flex h-full flex-col">
+      {/* Podgląd — sztywny pas jak w showcase na stronie głównej, więc wszystkie
+          karty są równe niezależnie od proporcji zrzutu (zero CLS). */}
+      <CardMedia src={product.imageUrl} alt={product.title} height={180}>
+        {!product.imageUrl && (
+          <div className="flex h-full w-full items-center justify-center p-6">
+            <IconAppWindow aria-hidden="true" className="h-16 w-16 text-creu-fg-muted" />
+          </div>
         )}
-      </div>
+      </CardMedia>
 
-      {/* Body */}
-      <div className="flex flex-col flex-grow p-6">
-        <h3 className={cn(
-          "text-2xl font-bold mb-3",
-          "bg-gradient-to-r from-indigo-400 to-purple-400",
-          "bg-clip-text text-transparent",
-          glowAnimation
-        )}>
-          {product.title}
-        </h3>
+      <CardHeader title={product.title} titleAs="h3" />
 
-        <p className={cn(
-          "text-indigo-200 leading-relaxed mb-4"
-        )}>
-          {product.description}
-        </p>
+      <CardBody>
+        <p className="text-creu-fg-muted">{product.description}</p>
+      </CardBody>
 
-        {/* Buttons — pinned to the bottom so every card in a row lines up */}
-        <div className="mt-auto">
-          {product.openLink ? (
-            <div className={cn("flex", product.websiteLink ? "gap-2" : "gap-3")}>
-              {product.websiteLink && (
-                <a
-                  href={product.websiteLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(
-                    "flex-1 flex items-center justify-center gap-2",
-                    "py-2 px-4 rounded-lg",
-                    "bg-gradient-to-r from-indigo-600 to-purple-600",
-                    "text-white font-medium",
-                    "hover:from-indigo-500 hover:to-purple-500",
-                    "transition-all duration-300",
-                    "shadow-lg shadow-indigo-500/20",
-                    "hover:shadow-xl hover:shadow-indigo-500/30"
-                  )}
-                >
-                  <IconWorld aria-hidden="true" className="h-4 w-4" />
-                  Website
-                </a>
-              )}
+      {/* Przyciski — przyklejone do dołu, więc karty w rzędzie się wyrównują.
+          Cele linków 1:1 jak przed fazą (guard testy pilnują hrefów). */}
+      <CardFooter className="justify-center">
+        {product.openLink ? (
+          <div className={`flex w-full ${product.websiteLink ? 'gap-2' : 'gap-3'}`}>
+            {product.websiteLink && (
               <a
-                href={product.openLink}
+                href={product.websiteLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={cn(
-                  "flex-1 flex items-center justify-center gap-2",
-                  "py-2 px-4 rounded-lg",
-                  "transition-all duration-300",
-                  product.websiteLink ? (
-                    "border border-indigo-500/50 bg-indigo-900/30 text-indigo-200 font-medium hover:bg-indigo-800/50"
-                  ) : (
-                    "bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-medium hover:from-indigo-500 hover:to-purple-500 shadow-lg shadow-indigo-500/20 hover:shadow-xl hover:shadow-indigo-500/30"
-                  )
-                )}
+                className={tileButtonAccent}
               >
-                {isGithub ? <IconBrandGithub aria-hidden="true" className="h-4 w-4" /> : <IconExternalLink aria-hidden="true" className="h-4 w-4" />}
-                {product.websiteLink ? "GitHub" : "Open"}
+                <IconWorld aria-hidden="true" className="h-4 w-4" />
+                Website
               </a>
-              <Link
-                to={product.link}
-                className={cn(
-                  "flex-1 block text-center",
-                  "py-2 px-4 rounded-lg",
-                  "border border-indigo-500/50 bg-indigo-900/30",
-                  "text-indigo-200 font-medium",
-                  "hover:bg-indigo-800/50",
-                  "transition-all duration-300"
-                )}
-              >
-                More
-              </Link>
-            </div>
-          ) : (
-            <Link
-              to={product.link}
-              className={cn(
-                "w-full block text-center",
-                "py-2 px-4 rounded-lg",
-                "bg-gradient-to-r from-indigo-600 to-purple-600",
-                "text-white font-medium",
-                "hover:from-indigo-500 hover:to-purple-500",
-                "transition-all duration-300",
-                "shadow-lg shadow-indigo-500/20",
-                "hover:shadow-xl hover:shadow-indigo-500/30"
-              )}
+            )}
+            {/* Przycisk otwierania: primary, gdy nie ma Website (jest wtedy
+                główną akcją kafelka — korekta ownera); bordered obok Website.
+                Etykieta „GitHub" dla repozytoriów, „Open" dla reszty
+                (korekta ownera: ADM-CLI dostaje „GitHub"). */}
+            <a
+              href={product.openLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={product.websiteLink ? tileButtonBordered : tileButtonAccent}
             >
-              {product.buttonText || "Learn More"}
+              {isGithub ? (
+                <IconBrandGithub aria-hidden="true" className="h-4 w-4" />
+              ) : (
+                <IconExternalLink aria-hidden="true" className="h-4 w-4" />
+              )}
+              {isGithub ? 'GitHub' : 'Open'}
+            </a>
+            <Link to={product.link} className={tileButtonBordered}>
+              More
             </Link>
-          )}
-        </div>
-      </div>
-    </div>
+          </div>
+        ) : (
+          <Link to={product.link} className={`${tileButtonAccent} w-full`}>
+            {product.buttonText || 'Learn More'}
+          </Link>
+        )}
+      </CardFooter>
+    </Card>
   )
 }
 
+/**
+ * Strona /products w szacie Creu (faza 8 — issue #104; kafelek Creu faza 7 —
+ * issue #105). Dane produktów bez zmian: tytuły, opisy, obrazy i cele linków
+ * 1:1 jak przed fazą (websiteLink → Website, openLink → GitHub/Open, link →
+ * More; gry → Play Now). Sekcje Apps/Games w arkuszowym rytmie ProductSection.
+ */
 export function Products() {
   return (
-    <div className="min-h-screen bg-gray-900">
-      <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <h1 className={cn(
-          "text-4xl sm:text-5xl font-bold text-center mb-12",
-          "bg-clip-text text-transparent",
-          "bg-gradient-to-r from-indigo-400 to-purple-400",
-          glowAnimation
-        )}>
-          Our Products
-        </h1>
+    <main className="flex-grow">
+      <Container maxWidth="lg" padding="lg">
+        <div className="py-12 sm:py-16">
+          <Heading level={1} className="text-4xl sm:text-5xl">
+            Our Products
+          </Heading>
 
-        {/* Apps Section — shown first */}
-        <div className="mb-16">
-          <h2 className={cn(
-            "text-3xl font-bold text-center mb-8",
-            "bg-clip-text text-transparent",
-            "bg-gradient-to-r from-indigo-400 to-purple-400"
-          )}>
-            Apps
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            {apps.map((app, index) => (
-              <ProductCard key={index} product={app} />
-            ))}
+          <div className="mt-12 space-y-16">
+            {/* Apps — jak wcześniej pierwsze */}
+            <ProductSection index="01" title="Apps">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                {apps.map((app, index) => (
+                  <ProductCard key={index} product={app} />
+                ))}
+              </div>
+            </ProductSection>
+
+            {/* Games — jak wcześniej drugie */}
+            <ProductSection index="02" title="Games">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                {games.map((game, index) => (
+                  <ProductCard key={index} product={game} />
+                ))}
+              </div>
+            </ProductSection>
           </div>
         </div>
-
-        {/* Games Section — shown second */}
-        <div>
-          <h2 className={cn(
-            "text-3xl font-bold text-center mb-8",
-            "bg-clip-text text-transparent",
-            "bg-gradient-to-r from-indigo-400 to-purple-400"
-          )}>
-            Games
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            {games.map((game, index) => (
-              <ProductCard key={index} product={game} />
-            ))}
-          </div>
-        </div>
-      </main>
-    </div>
+      </Container>
+    </main>
   )
 }

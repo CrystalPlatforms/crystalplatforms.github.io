@@ -1,7 +1,7 @@
 import { useContentData } from '../../hooks/useContentData'
 import { ContentData } from '../../types/content'
 import { useEffect, useState, type ComponentType } from 'react'
-import { IconBrandGithub, IconHome, IconInfoCircle, IconMail, IconMenu, IconPackage } from '@tabler/icons-react'
+import { IconBrandGithub, IconHome, IconMail, IconMenu, IconPackage } from '@tabler/icons-react'
 import { Link } from 'react-router'
 import { Drawer, useCreuTheme } from '@crystalplatforms/creu'
 import { CREU_THEME_STORAGE_KEY, applyResolvedTheme, type CreuThemeMode } from '../../theme/creu-theme'
@@ -11,15 +11,11 @@ import { cn } from '../../utils/helpers'
 const navIconMap: Record<string, ComponentType<{ className?: string }>> = {
   'Home': IconHome,
   'Products': IconPackage,
-  'About': IconInfoCircle,
+  'GitHub': IconBrandGithub,
   'Contact': IconMail,
 }
 
-// Przyciski w pillu są czysto-Creu: klasy biblioteki dają hover (accent-soft)
-// i miękki stan wciśnięcia (:active → var(--creu-inset-soft)).
 const navLinkClass = 'creu-button creu-button--plain creu-button--sm'
-
-const iconLinkClass = 'creu-icon-button creu-icon-button--plain creu-icon-button--sm'
 
 const pillClass =
   'flex items-center gap-1 rounded-full border border-creu-border bg-creu-surface-raised px-2 py-2 shadow-[var(--creu-raise)]'
@@ -91,18 +87,6 @@ export function Header() {
     )
   })
 
-  const githubLink = (
-    <a
-      href="https://github.com/CrystalPlatforms"
-      target="_blank"
-      rel="noopener noreferrer"
-      className={iconLinkClass}
-      aria-label="GitHub"
-    >
-      <IconBrandGithub aria-hidden="true" className="h-5 w-5" />
-    </a>
-  )
-
   const themeToggle = (withLabel: boolean) => (
     <ThemeToggle mode={mode} next={nextMode} onCycle={() => setMode(nextMode)} withLabel={withLabel} />
   )
@@ -124,10 +108,9 @@ export function Header() {
             />
           </Link>
 
-          {/* Desktop: nawigacja w pillu (jak wcześniej). */}
+          {/* Desktop: nawigacja w pillu (jak wcześniej; GitHub jako pozycja navItems). */}
           <nav aria-label="Main" className={`${pillClass} hidden md:flex`}>
             {navItems}
-            {githubLink}
             {themeToggle(false)}
           </nav>
 
@@ -193,17 +176,6 @@ export function Header() {
               </a>
             )
           })}
-
-          <a
-            href="https://github.com/CrystalPlatforms"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 rounded-lg bg-creu-surface px-4 py-3 text-base font-medium text-creu-fg transition-colors duration-200 hover:bg-creu-accent-soft"
-            onClick={() => setIsMenuOpen(false)}
-          >
-            <IconBrandGithub aria-hidden="true" className="h-4 w-4" />
-            GitHub
-          </a>
         </nav>
 
         <div className="mt-6 border-t border-creu-border pt-6">

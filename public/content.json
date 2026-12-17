@@ -12,8 +12,8 @@
         "link": "/products"
       },
       {
-        "text": "About",
-        "link": "/about"
+        "text": "GitHub",
+        "link": "https://github.com/CrystalPlatforms"
       },
       {
         "text": "Contact",
@@ -335,10 +335,6 @@
         "title": "Company",
         "links": [
           {
-            "text": "About Us",
-            "url": "/about"
-          },
-          {
             "text": "Contact",
             "url": "/contact"
           }
@@ -409,6 +405,10 @@
       {
         "icon": "Github",
         "url": "https://github.com/CrystalPlatforms"
+      },
+      {
+        "icon": "All services",
+        "url": "https://crystal.taplink.site"
       }
     ],
     "copyright": "CrystalPlatforms.",

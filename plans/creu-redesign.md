@@ -14,8 +14,8 @@ status i wnioski. Decyzje trwałe i granice faz pochodzą z PRD #97.
 | 4 | Footer + StickyBar | Migracja szkieletu | Zaimplementowana (issue #101) — czeka na akceptację screenshotów HITL |
 | 5 | SocialProof → pasek faktów | Usunięcie wymyślonych opinii (LEGAL), nowy kształt danych | Zaimplementowana (issue #101) — teksty paska do zatwierdzenia HITL |
 | 6 | GoodBuy + FAQ (strona główna) | Restylizacja | Zaimplementowana (issue #101) — czeka na akceptację screenshotów HITL |
-| 7 | Podstrony produktowe (8) | Podejście hybrydowe, decyzja o wspólnym layoucie przy 3+ zbiegłych | Zaimplementowana (issues #102, #103) — decyzja hybrydy: wspólny layout (`ProductPageLayout`); czeka na akceptację screenshotów HITL |
-| 8 | Strony informacyjne | About, Contact, FAQ, Privacy, Terms, Products, NotFound | Do zrobienia |
+| 7 | Podstrony produktowe (8) | Podejście hybrydowe, decyzja o wspólnym layoucie przy 3+ zbiegłych | Zaimplementowana (issues #102, #103, #105) — #105 domyka GameGuide + Creu + kafelek Creu; czeka na akceptację screenshotów HITL |
+| 8 | Strony informacyjne | About, Contact, FAQ, Privacy, Terms, Products, NotFound | Zaimplementowana częściowo (issue #104): Products, About, Contact, FAQ; Privacy/Terms/NotFound/przekierowania bez zmian (faza 9) — czeka na akceptację screenshotów HITL |
 | 9 | Gry | PlayGame/GamePlayer — szata bez zmian logicznych | Do zrobienia |
 | 10 | Hook meta stron | Per-page `<title>` + meta description | Do zrobienia |
 | 11 | OG/SEO | Globalne tagi OG/Twitter w index.html, obraz OG 1200×630 | Do zrobienia |
@@ -46,6 +46,31 @@ Uwagi:
 - Wzrost FCP/SI przy spadku TBT: inline bootstrap motywu + creu.css dochodzą przed
   pierwszym malowaniem (celowo — zero FOUC); main-thread jest odciążony (mniej animacji).
 - Pomiary orientacyjne (1 przebieg, localhost); powtórka pełna po fazie 11 (OG/SEO).
+
+## Wnioski z faz 7–8 (issues #105, #104, 2026-12-17)
+
+- **GameGuide i Creu na wspólnym layoucie (#105):** oba na `ProductPageLayout`.
+  GameGuide — awaryjna ikona (IconBook, brak logotypu), panel CTA „Play Now"
+  z celami z istniejących tras gier (precedent karty Wspólniaka z #102: cel
+  nie jest wymyślony, pochodzi z kafelków na /products). Klawisze na kartach
+  sterowania jako `Kbd` z Creu; kolorowe kafle mechanik → neutralne karty
+  bordered (akcent budżetowo tylko na CTA).
+- **Logotypy Creu (#105):** pobrane z repo creudocs →
+  `public/images/logos/creu-logo-trans.png` / `creu-logo-light-trans.png`
+  (600×600), przełączane klasami `logo-theme-*` jak ADM-CLI.
+- **Strony informacyjne (#104):** Products/About/Contact w rytmie arkusza
+  (`ProductSection` 01/02/…), tablice danych produktów w Products.tsx
+  verbatim (guard testy pilnują hrefów i cudzysłowów). FAQ = `FAQSection`
+  z nową opcją `headingLevel` (h1 na /faq, h2 na stronie głównej — kontrakt
+  testowy sekcji bez zmian).
+- **Contact — artefakt treści:** etykieta „IconX" przy linku do X pozostawiona
+  verbatim (zasada treść 1:1 jak w EgraTor) — poprawa do osobnej decyzji
+  ownera. Overlay wysyłki → `Backdrop` + `Loader` z Creu; formularz na
+  `FormField`/`Input`/`Textarea`/`Alert`, endpoint i stany 1:1.
+- **Obraz w hero (issue #110, poza fazami):** banner marki 600×337 w prawej
+  kolumnie hero (mobile: pod treścią), warianty pod motyw
+  `crs-banner-trans.png` / `crs-banner-light-trans.png` w public/images,
+  przełączane klasami `logo-theme-*`; obraz dekoracyjny (nazwę czyta h1).
 
 ## Wnioski z faz 1–2
 
