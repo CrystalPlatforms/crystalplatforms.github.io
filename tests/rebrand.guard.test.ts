@@ -116,11 +116,11 @@ describe('Rebrand guard — CrystalPlatforms (Faza 1)', () => {
       expect(offenders).toEqual([])
     })
 
-    it('Homebrew tap points to CrystalPlatforms/tap (Phase 4 migration done)', () => {
+    it('does not advertise the Homebrew tap (kanał wycofany upstream; najpierw migracja do CrystalPlatforms/tap w Fazie 4)', () => {
       const admCli = readFile('src/pages/AdmCli.tsx')
-      // Faza 4: tap zmigrowany na CrystalPlatforms/tap (repo homebrew-tap).
-      // Pakiet @crystalplatforms/adm przeopublikowany, instalacja zweryfikowana.
-      expect(admCli).toContain('CrystalPlatforms/tap')
+      // 2026-12-18: README ADM-CLI — „no longer distributed via Homebrew or
+      // npm". Strona nie może już reklamować tapa (starego ani nowego).
+      expect(admCli).not.toContain('CrystalPlatforms/tap')
       expect(admCli).not.toContain('CrystalGamesStudio/tap')
     })
   })
@@ -206,14 +206,6 @@ describe('Rebrand guard — linki GitHub → CrystalPlatforms (Faza 3)', () => {
     })
   })
 
-  describe('Egrator — martwa strona usuniętego produktu', () => {
-    it('GITHUB_REPO_OWNER points to CrystalPlatforms (api.github.com)', () => {
-      const egrator = readFile('src/pages/Egrator.tsx')
-      expect(egrator).toContain("GITHUB_REPO_OWNER = 'CrystalPlatforms'")
-      expect(egrator).not.toContain("GITHUB_REPO_OWNER = 'CrystalGamesStudio'")
-    })
-  })
-
   describe('global leak guard — Faza 3', () => {
     // /github\.com\/CrystalGamesStudio/ celowo nie łapie raw.githubusercontent.com
     // (instalatory), CrystalGamesStudio/tap (Homebrew) ani @crystalgames (npm) —
@@ -261,8 +253,8 @@ describe('Rebrand guard — npm + Homebrew → @crystalplatforms / CrystalPlatfo
   const admCli = () => readFile('src/pages/AdmCli.tsx')
 
   describe('npm scope', () => {
-    it('uses @crystalplatforms/adm (not the old @crystalgames scope)', () => {
-      expect(admCli()).toContain('@crystalplatforms/adm')
+    it('no longer advertises the discontinued npm channel (README: „no longer distributed via Homebrew or npm")', () => {
+      expect(admCli()).not.toContain('@crystalplatforms/adm')
       expect(admCli()).not.toContain('@crystalgames/adm')
     })
   })

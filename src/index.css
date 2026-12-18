@@ -25,31 +25,6 @@ body {
   color: var(--creu-fg);
 }
 
-@keyframes floating {
-  0% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-  100% {
-    transform: translateY(0px);
-  }
-}
-
-.animate-floating {
-  animation: floating 3s ease-in-out infinite;
-}
-
-@keyframes rainbowScroll {
-  0% {
-    background-position: 0% 50%;
-  }
-  100% {
-    background-position: 200% 50%;
-  }
-}
-
 /* Logotypy produktów zależne od motywu — data-theme ustawia bootstrap w
    index.html przed pierwszym malowaniem, więc przełączenie jest bez FOUC.
    Białe kreski logotypów znikają na jasnym tle, więc ADM-CLI i Creu mają

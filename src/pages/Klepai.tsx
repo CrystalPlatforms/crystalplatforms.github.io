@@ -66,7 +66,7 @@ export function Klepai() {
       cta={{
         heading: 'Download klepai',
         description:
-          'Beta v0.1.2 is out — free and open-source, no accounts, no telemetry. The links below always point to the latest release on GitHub.',
+          'Free and open-source beta — no accounts, no telemetry. The links below always point to the latest release on GitHub.',
         actions: [
           {
             label: 'Linux (.AppImage)',

@@ -32,7 +32,7 @@ const apps: Product[] = [
   {
     title: "Wspolniak",
     imageUrl: "/images/wspolniak-preview.png",
-    description: "Private, invite-only family social app in Polish — photo feed, albums, calendar reminders and real-time chat, self-hosted on your own Cloudflare Workers. Live in production, 100+ releases.",
+    description: "Private, invite-only family social app in Polish — photo feed, albums, calendar reminders and real-time chat, self-hosted on your own Cloudflare Workers. Live in production.",
     link: "/products/wspolniak",
     openLink: "https://github.com/CrystalPlatforms/wspolniak",
     websiteLink: "https://wspolniak.com",
@@ -40,7 +40,7 @@ const apps: Product[] = [
   {
     title: "ADM-CLI",
     imageUrl: "/images/adm-preview.png",
-    description: "Developer-focused CLI tool that automates environment setup and provides an AI-powered daily assistant for development workflows",
+    description: "Developer environment installer — sets up a fresh dev machine in minutes with an interactive wizard that installs tools the right way for your system. No Node.js needed.",
     link: "/products/adm-cli",
     openLink: "https://github.com/CrystalPlatforms/ADM-CLI",
     websiteLink: "https://adm-cli.pages.dev",
@@ -48,7 +48,7 @@ const apps: Product[] = [
   {
     title: "umux",
     imageUrl: "/images/umux-preview.png",
-    description: "Open-source terminal workspace manager for Linux, macOS and Windows — persistent project workspaces, tabs & split panels, SSH, agent status, and desktop notifications when AI CLI tasks finish. Live CLI and sessions that outlive the window — v1.8 is out!",
+    description: "Open-source terminal workspace manager for Linux, macOS and Windows — persistent project workspaces, tabs & split panels, SSH, agent status, and desktop notifications when AI CLI tasks finish. Live CLI and sessions that outlive the window.",
     link: "/products/umux",
     openLink: "https://github.com/CrystalPlatforms/umux",
     websiteLink: "https://umux.pages.dev",
@@ -56,7 +56,7 @@ const apps: Product[] = [
   {
     title: "Klepai",
     imageUrl: "/images/klepai-preview.png",
-    description: "Private, self-hosted LLM manager — a desktop chat app for Linux, macOS and Windows that talks to your own model servers (Ollama first-class). Agent mode with Claude Code & Codex CLI, skill library and permission gates — everything local, no telemetry. Alpha v0.0.2 out now!",
+    description: "Private, self-hosted LLM manager — a desktop chat app for Linux, macOS and Windows that talks to your own model servers (Ollama first-class). Agent mode with Claude Code & Codex CLI, skill library and permission gates — everything local, no telemetry.",
     link: "/products/klepai",
     openLink: "https://github.com/CrystalPlatforms/klepai",
     websiteLink: "https://klepai.pages.dev",
@@ -64,7 +64,7 @@ const apps: Product[] = [
   {
     title: "Creu",
     imageUrl: "/images/creu-preview.png",
-    description: "React component library in a light neumorphic style: 126 components, dark and light themes built in, zero runtime dependencies. Every component has a live demo in the docs. In development, fully open-source.",
+    description: "React component library in a light neumorphic style: 100+ components, dark and light themes built in, zero runtime dependencies. Every component has a live demo in the docs. Fully open-source.",
     link: "/products/creu",
     openLink: "https://github.com/CrystalPlatforms/creudocs",
     websiteLink: "https://creu.pages.dev",

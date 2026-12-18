@@ -32,7 +32,7 @@ export function Creu() {
   // Meta per trasa (faza 10).
   usePageMeta(
     'Creu — Light Neumorphic React UI Library',
-    'Creu is a React component library in a light neumorphic style — 126 components, dark and light themes built in, zero runtime dependencies, open-source.',
+    'Creu is a React component library in a light neumorphic style — 100+ components, dark and light themes built in, zero runtime dependencies, open-source.',
   )
 
   return (
@@ -40,7 +40,7 @@ export function Creu() {
       logoDark="/images/logos/creu-logo-trans.png"
       logoLight="/images/logos/creu-logo-light-trans.png"
       title="Creu"
-      tagline="A React component library in a light neumorphic style. Creu ships 126 components with dark and light themes built in and no runtime dependencies, and every component has a live demo in the docs."
+      tagline="A React component library in a light neumorphic style. Creu ships 100+ components with dark and light themes built in and no runtime dependencies, and every component has a live demo in the docs."
       cta={{
         heading: 'Documentation',
         description:
@@ -100,7 +100,7 @@ export function Creu() {
           <Card variant="bordered" hoverable className="h-full">
             <CardHeader
               leading={<IconComponents aria-hidden="true" className="h-6 w-6 text-creu-fg-muted" />}
-              title="126 Components"
+              title="100+ Components"
               titleAs="h3"
               className="mb-4"
             />

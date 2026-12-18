@@ -11,7 +11,7 @@ import { ProductPageLayout, ProductSection, type ProductPageLayoutProps } from '
 // Założenia zakodowane w testach:
 //  - Wejście: logotyp (logo albo para logoDark/logoLight — przełączana
 //    klasami logo-theme-* z data-theme; awaryjnie ikona Tabler) + title +
-//    tagline + opcjonalne cta lub heroPanel (EgraTor) + sekcje jako children.
+//    tagline + opcjonalne cta + sekcje jako children.
 //  - href zaczynający się od „/" → link wewnętrzny react-router (HashRouter:
 //    href #/…); każdy inny → <a target="_blank" rel="noopener noreferrer">.
 //  - Zawsze dokładnie jeden <h1> (nazwa produktu); nagłówek panelu akcji to <h2>.
@@ -157,27 +157,13 @@ describe('ProductPageLayout — szkielet strony produktowej (issue #103)', () =>
     expect(screen.getByAltText('')).toHaveAttribute('src', '/images/logos/test-logo.png')
   })
 
-  it('bez cta i heroPanel: brak panelu akcji, sekcje renderują się normalnie', () => {
+  it('bez cta: brak panelu akcji, sekcje renderują się normalnie', () => {
     renderLayout()
 
     // Panel akcji nie istnieje — jedyny nagłówek h2 pochodzi z ProductSection.
     const h2s = screen.getAllByRole('heading', { level: 2 })
     expect(h2s).toHaveLength(1)
     expect(h2s[0]).toHaveTextContent('First section')
-    expect(screen.queryByText('Get it')).not.toBeInTheDocument()
-  })
-
-  it('heroPanel zastępuje panel akcji (ścieżka EgraTor — dynamiczny panel)', () => {
-    renderLayout({
-      cta: {
-        heading: 'Never rendered',
-        actions: [{ label: 'Get it', href: 'https://example.com/app' }],
-      },
-      heroPanel: <div>Custom download panel</div>,
-    })
-
-    expect(screen.getByText('Custom download panel')).toBeInTheDocument()
-    expect(screen.queryByRole('heading', { name: 'Never rendered' })).not.toBeInTheDocument()
     expect(screen.queryByText('Get it')).not.toBeInTheDocument()
   })
 

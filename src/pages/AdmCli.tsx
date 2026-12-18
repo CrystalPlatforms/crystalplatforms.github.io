@@ -3,15 +3,11 @@ import {
   IconBolt,
   IconCircleCheck,
   IconExternalLink,
-  IconGitBranch,
   IconGitFork,
   IconKey,
   IconPackage,
-  IconPlug,
-  IconRobot,
   IconSettings,
   IconShield,
-  IconSparkles,
   IconTerminal,
 } from '@tabler/icons-react'
 import { Card, CardBody, CardHeader, CodeBlock, Snippet, Text } from '@crystalplatforms/creu'
@@ -43,14 +39,17 @@ function FeatureRow({
 
 /**
  * ADM-CLI w szacie Creu (faza podstron produktowych — issues #102/#103).
- * Treść i cele linków 1:1 jak przed fazą (CTA → repozytorium ADM-CLI).
- * Ikona w nagłówku to nowy element szkieletu — do akceptacji HITL.
+ * Treść przepisana z README repo ADM-CLI (2026-12-18): strona opisywała
+ * fikcyjnego asystenta AI („no AI" wg README) i wycofane kanały npm/Homebrew —
+ * wszystko zastąpione faktycznym zachowaniem (instalator środowiska,
+ * instalatory curl/PowerShell, pakiety .deb/.rpm, komendy adm). Cele linków
+ * 1:1 (CTA → repozytorium ADM-CLI).
  */
 export function AdmCli() {
   // Meta per trasa (faza 10).
   usePageMeta(
-    'ADM-CLI — AI Assistant for Your Terminal',
-    'ADM-CLI is a developer-focused CLI tool that automates environment setup and brings an AI-powered daily assistant into your development workflow every day.',
+    'ADM-CLI — Developer Environment Installer',
+    'ADM-CLI sets up a fresh dev machine in minutes: one command, an interactive wizard that installs your tools the right way for your system. No Node.js needed.',
   )
 
   return (
@@ -60,9 +59,9 @@ export function AdmCli() {
       title="ADM-CLI"
       tagline={
         <>
-          A full-screen terminal UI (TUI) for developers — automate new-machine setup, chat with a
-          GLM-powered AI assistant, and manage GitHub &amp; GitLab, all from a single{' '}
-          <Snippet>adm</Snippet> command on macOS, Linux, and Windows.
+          A lightweight command-line environment installer for developers — run{' '}
+          <Snippet>adm</Snippet> on a fresh machine, pick tool categories in an interactive
+          wizard, and get your dev environment ready in minutes on macOS, Linux, and Windows.
         </>
       }
       cta={{
@@ -80,33 +79,10 @@ export function AdmCli() {
       {/* Installation */}
       <ProductSection index="01" title="Installation">
         <Text tone="muted" className="max-w-2xl">
-          Requires <span className="font-medium text-creu-fg">Node.js 18+</span>. The curl and
-          PowerShell installers check for Node.js and guide you if it&apos;s missing.
+          No <span className="font-medium text-creu-fg">Node.js</span> required — every channel
+          ships a portable bundle that includes its own private Node runtime.
         </Text>
         <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-          <Card variant="bordered">
-            <CardHeader
-              leading={<IconPackage aria-hidden="true" className="h-5 w-5 text-creu-fg-muted" />}
-              title="npm"
-              titleAs="h3"
-              className="mb-4"
-            />
-            <CardBody>
-              <CodeBlock>npm install -g @crystalplatforms/adm</CodeBlock>
-            </CardBody>
-          </Card>
-          <Card variant="bordered">
-            <CardHeader
-              leading={<IconPackage aria-hidden="true" className="h-5 w-5 text-creu-fg-muted" />}
-              title="Homebrew (macOS/Linux)"
-              titleAs="h3"
-              className="mb-4"
-            />
-            <CardBody>
-              <CodeBlock>{`brew tap CrystalPlatforms/tap
-brew install CrystalPlatforms/tap/adm`}</CodeBlock>
-            </CardBody>
-          </Card>
           <Card variant="bordered">
             <CardHeader
               leading={<IconTerminal aria-hidden="true" className="h-5 w-5 text-creu-fg-muted" />}
@@ -133,16 +109,28 @@ brew install CrystalPlatforms/tap/adm`}</CodeBlock>
               </CodeBlock>
             </CardBody>
           </Card>
-          {/* Launch — pełna szerokość w siatce instalatorów */}
-          <Card variant="bordered" className="md:col-span-2">
+          <Card variant="bordered">
             <CardHeader
-              leading={<IconTerminal aria-hidden="true" className="h-5 w-5 text-creu-fg-muted" />}
-              title="Launch the TUI"
+              leading={<IconPackage aria-hidden="true" className="h-5 w-5 text-creu-fg-muted" />}
+              title="Linux packages (.deb / .rpm)"
               titleAs="h3"
               className="mb-4"
             />
             <CardBody>
-              <CodeBlock>$ adm # Start the full-screen terminal UI</CodeBlock>
+              <CodeBlock>{`# Every GitHub Release ships native packages:
+# adm_<version>_<arch>.deb  /  adm_<version>_<arch>.rpm`}</CodeBlock>
+            </CardBody>
+          </Card>
+          {/* Launch — pełna szerokość w siatce instalatorów */}
+          <Card variant="bordered" className="md:col-span-2">
+            <CardHeader
+              leading={<IconTerminal aria-hidden="true" className="h-5 w-5 text-creu-fg-muted" />}
+              title="Launch the wizard"
+              titleAs="h3"
+              className="mb-4"
+            />
+            <CardBody>
+              <CodeBlock>$ adm # Pick tool categories, install, get a ✓/✗ report</CodeBlock>
             </CardBody>
           </Card>
         </div>
@@ -160,50 +148,50 @@ brew install CrystalPlatforms/tap/adm`}</CodeBlock>
             />
             <CardBody>
               <Text tone="muted">
-                Run <Snippet>/download</Snippet> in the TUI and get Node.js, pnpm, git, SSH keys,
-                and dotfiles configured automatically. From hours to minutes.
+                Run <Snippet>adm</Snippet> on a fresh machine and pick tool categories in an
+                interactive wizard — all categories on one screen. From hours to minutes.
               </Text>
             </CardBody>
           </Card>
           <Card variant="bordered" hoverable className="h-full">
             <CardHeader
-              leading={<IconRobot aria-hidden="true" className="h-6 w-6 text-creu-fg-muted" />}
-              title="AI Assistant"
+              leading={<IconCircleCheck aria-hidden="true" className="h-6 w-6 text-creu-fg-muted" />}
+              title="Installed the Right Way"
               titleAs="h3"
               className="mb-4"
             />
             <CardBody>
               <Text tone="muted">
-                Interactive shell with AI-powered code suggestions, commit messages, and debugging.
-                Ask questions directly from your terminal.
+                ADM detects your distribution, package manager, architecture and shell, installs
+                each tool natively, and finishes with a ✓/✗ report.
               </Text>
             </CardBody>
           </Card>
           <Card variant="bordered" hoverable className="h-full">
             <CardHeader
-              leading={<IconGitBranch aria-hidden="true" className="h-6 w-6 text-creu-fg-muted" />}
-              title="GitHub & GitLab"
+              leading={<IconBolt aria-hidden="true" className="h-6 w-6 text-creu-fg-muted" />}
+              title="No Node.js Needed"
               titleAs="h3"
               className="mb-4"
             />
             <CardBody>
               <Text tone="muted">
-                Manage PRs, issues, and commits without leaving the terminal. Draft PRs, list
-                issues, suggest commit messages — all from CLI.
+                The portable bundle carries its own private Node runtime — your system stays
+                clean, and no sudo is required.
               </Text>
             </CardBody>
           </Card>
           <Card variant="bordered" hoverable className="h-full">
             <CardHeader
-              leading={<IconPlug aria-hidden="true" className="h-6 w-6 text-creu-fg-muted" />}
-              title="Plugin System"
+              leading={<IconTerminal aria-hidden="true" className="h-6 w-6 text-creu-fg-muted" />}
+              title="Tool Browser"
               titleAs="h3"
               className="mb-4"
             />
             <CardBody>
               <Text tone="muted">
-                Extend ADM with custom commands. Write plugins as .js files, share via npm or
-                GitHub gists, and load at startup.
+                <Snippet>adm tools</Snippet> lists installed tools in a full-screen view;{' '}
+                <Snippet>adm tools install git</Snippet> adds a single tool without prompts.
               </Text>
             </CardBody>
           </Card>
@@ -222,7 +210,7 @@ brew install CrystalPlatforms/tap/adm`}</CodeBlock>
             />
             <CardBody>
               <Text tone="muted">
-                <Snippet>brew install</Snippet> or <Snippet>curl | sh</Snippet> — one command and
+                <Snippet>curl | sh</Snippet>, PowerShell, or a native .deb/.rpm — one step and
                 ADM is ready.
               </Text>
             </CardBody>
@@ -236,22 +224,22 @@ brew install CrystalPlatforms/tap/adm`}</CodeBlock>
             />
             <CardBody>
               <Text tone="muted">
-                Interactive wizard installs your tools, syncs dotfiles, configures SSH keys and git
-                — all in under 5 minutes.
+                The interactive wizard installs your chosen tool categories the native way for
+                your system — and shows a ✓/✗ report when done.
               </Text>
             </CardBody>
           </Card>
           <Card variant="bordered" hoverable className="h-full">
             <CardHeader
-              leading={<IconRobot aria-hidden="true" className="h-6 w-6 text-creu-fg-muted" />}
-              title="3. Work"
+              leading={<IconShield aria-hidden="true" className="h-6 w-6 text-creu-fg-muted" />}
+              title="3. Maintain"
               titleAs="h3"
               className="mb-4"
             />
             <CardBody>
               <Text tone="muted">
-                Keep ADM running as your daily assistant — AI queries, PR management, commit
-                suggestions, and more.
+                <Snippet>adm upgrade</Snippet> keeps ADM current;{' '}
+                <Snippet>adm uninstall</Snippet> removes everything cleanly.
               </Text>
             </CardBody>
           </Card>
@@ -262,22 +250,23 @@ brew install CrystalPlatforms/tap/adm`}</CodeBlock>
       <ProductSection index="04" title="What's Inside">
         <div className="grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-2">
           <FeatureRow icon={IconGitFork} title="Dotfiles Sync">
-            Auto-restore bashrc, zshrc, gitconfig, and SSH config from your GitHub repo or gist.
+            <Snippet>adm dotfiles sync</Snippet> restores your config from a git repo straight
+            into your home directory.
           </FeatureRow>
-          <FeatureRow icon={IconKey} title="Secure Credentials">
-            Tokens stored in OS keychain (macOS) or encrypted file (Linux). Connect GitHub &amp;
-            GitLab via OAuth or PAT.
+          <FeatureRow icon={IconTerminal} title="Shell Completion">
+            Tab completion for bash, zsh and fish — wired automatically for PowerShell on
+            Windows.
           </FeatureRow>
-          <FeatureRow icon={IconBolt} title="Smart Commits">
-            AI-powered commit message suggestions based on staged changes.
+          <FeatureRow icon={IconSettings} title="Scriptable Config">
+            <Snippet>adm config --json</Snippet> prints the config directory and detected
+            environment, machine-readable.
           </FeatureRow>
-          <FeatureRow icon={IconSparkles} title="Vibe Features">
-            ASCII clock, dev quotes, theme support, and fuzzy command search for a polished
-            terminal experience.
+          <FeatureRow icon={IconPackage} title="Native Linux Packages">
+            Every release ships .deb and .rpm files wrapping the same portable bundle.
           </FeatureRow>
-          <FeatureRow icon={IconPackage} title="Repo Templates">
-            Pre-made templates for React, Node, and full-stack projects. Clone and start coding
-            instantly.
+          <FeatureRow icon={IconKey} title="No Admin Rights">
+            Installs into your home directory (or %LOCALAPPDATA% on Windows) — no sudo, no
+            system-wide changes.
           </FeatureRow>
           <FeatureRow icon={IconShield} title="Clean Uninstall">
             <Snippet>adm uninstall</Snippet> removes everything cleanly — no leftover files.
@@ -289,13 +278,13 @@ brew install CrystalPlatforms/tap/adm`}</CodeBlock>
       <ProductSection index="05" title="Commands Preview">
         <Card variant="bordered">
           <CardBody>
-            <CodeBlock>{`$ adm              # Launch the full-screen TUI
-$ /ai "how do I ..."  # One-off AI query (GLM)
-$ /github          # GitHub PRs, issues & commits
-$ /download        # Run the setup wizard
-$ /theme cyberpunk # Switch theme (6 built-in)
-$ /dotfiles        # Sync dotfiles from your repo
-$ /upgrade         # Check for and install updates`}</CodeBlock>
+            <CodeBlock>{`$ adm                  # Interactive setup wizard
+$ adm tools            # Browse installed tools
+$ adm tools install git  # Install one tool, no prompts
+$ adm dotfiles sync    # Sync dotfiles from a git repo
+$ adm config --json    # Config dir + detected environment
+$ adm upgrade          # Self-update
+$ adm uninstall        # Remove everything cleanly`}</CodeBlock>
           </CardBody>
         </Card>
       </ProductSection>
@@ -304,13 +293,13 @@ $ /upgrade         # Check for and install updates`}</CodeBlock>
       <ProductSection index="06" title="Built For">
         <div className="grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-3">
           <FeatureRow icon={IconCircleCheck} title="New Team Members">
-            Set up dev machine in under 5 minutes.
+            Set up a dev machine in minutes — no tribal knowledge required.
           </FeatureRow>
           <FeatureRow icon={IconCircleCheck} title="Experienced Devs">
-            Automate daily GitHub/GitLab tasks with AI.
+            Skip manual installs and get a ✓/✗ report of what&apos;s actually on the machine.
           </FeatureRow>
           <FeatureRow icon={IconCircleCheck} title="Team Leads">
-            Standardize toolchain across the team.
+            Standardize tool setup across the whole team with one command.
           </FeatureRow>
         </div>
       </ProductSection>

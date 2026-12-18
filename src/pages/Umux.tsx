@@ -69,7 +69,7 @@ export function Umux() {
       cta={{
         heading: 'Download umux',
         description:
-          'v1.9.1 is out — free and open-source, no sign-up. The links below always point to the latest release on GitHub.',
+          'Free and open-source — no sign-up. The links below always point to the latest release on GitHub.',
         actions: [
           {
             label: 'Linux (.deb)',
@@ -202,7 +202,7 @@ export function Umux() {
             <CardBody>
               <Text tone="muted">
                 Open a panel connected to a remote machine over SSH using your local agent and keys
-                (Linux &amp; macOS, Windows coming in v2.0). Remote panels behave just like local
+                (Linux &amp; macOS; Windows support is planned). Remote panels behave just like local
                 ones.
               </Text>
             </CardBody>

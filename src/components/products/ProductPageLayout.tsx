@@ -36,9 +36,6 @@ export interface ProductPageLayoutProps {
   tagline?: ReactNode
   /** Panel akcji (otwórz/pobierz) w prawej kolumnie hero — statyczny. */
   cta?: ProductCta
-  /** Zamiennik `cta`: własny panel w prawej kolumnie hero (EgraTor —
-   * dynamiczny panel pobierania z API GitHuba). */
-  heroPanel?: ReactNode
   /** Cel i etykieta linku powrotnego na dole strony (domyślnie
    * „Back to Products" → /products; podstrony guide'a wracają do indeksu). */
   backHref?: string
@@ -145,7 +142,6 @@ export function ProductPageLayout({
   title,
   tagline,
   cta,
-  heroPanel,
   backHref = '/products',
   backLabel = 'Back to Products',
   children,
@@ -200,7 +196,7 @@ export function ProductPageLayout({
               </div>
             )}
           </header>
-          <div className="w-full md:justify-self-end">{heroPanel ?? (cta && <CtaPanel cta={cta} />)}</div>
+          <div className="w-full md:justify-self-end">{cta && <CtaPanel cta={cta} />}</div>
         </section>
 
         {/* Sekcje treści */}
