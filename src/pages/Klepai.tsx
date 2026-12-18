@@ -18,6 +18,7 @@ import {
 } from '@tabler/icons-react'
 import { Card, CardBody, CardHeader, Heading, Text } from '@crystalplatforms/creu'
 import { ProductPageLayout, ProductSection } from '../components/products/ProductPageLayout'
+import { usePageMeta } from '../hooks/usePageMeta'
 
 const REPO = 'https://github.com/CrystalPlatforms/klepai'
 
@@ -50,6 +51,12 @@ function FeatureRow({
  * Releases, stopka z linkiem do klepai.pages.dev, GitHub → repozytorium.
  */
 export function Klepai() {
+  // Meta per trasa (faza 10).
+  usePageMeta(
+    'Klepai — Self-Hosted LLM Chat App',
+    'Klepai is a private, self-hosted LLM manager — a desktop chat app that talks to your own model servers, with agent mode, a skill library and everything local.',
+  )
+
   return (
     <ProductPageLayout
       logoDark="/images/logos/klepai-icon-trans.png"

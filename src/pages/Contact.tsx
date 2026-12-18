@@ -1,6 +1,7 @@
 import { useState, FormEvent } from 'react'
 import { IconBrandGithub, IconBrandX, IconBrandYoutube, IconLink, IconMail } from '@tabler/icons-react'
 import { Alert, Backdrop, Card, CardBody, Container, FormField, Heading, Input, Loader, Text, Textarea } from '@crystalplatforms/creu'
+import { usePageMeta } from '../hooks/usePageMeta'
 
 // Formspree endpoint - zastąp swoim
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/xvgzwpqk"
@@ -19,6 +20,12 @@ const socialLinkClass = 'creu-button creu-button--bordered h-12 justify-start px
  * error), te same komunikaty; cele linków social bez zmian.
  */
 export function Contact() {
+  // Meta per trasa (faza 10).
+  usePageMeta(
+    'Contact Us — Get in Touch With Our Team',
+    'Questions, feedback or a bug to report? Reach the CrystalPlatforms team on X, YouTube, GitHub or Taplink — or send us a message straight from this page.',
+  )
+
   const [formData, setFormData] = useState({
     email: '',
     subject: '',

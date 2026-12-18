@@ -9,6 +9,7 @@ import {
 } from '@tabler/icons-react'
 import { Card, CardBody, CardHeader, CodeBlock, Heading, Note, Text } from '@crystalplatforms/creu'
 import { ProductPageLayout, ProductSection } from '../components/products/ProductPageLayout'
+import { usePageMeta } from '../hooks/usePageMeta'
 
 const REPO = 'https://github.com/CrystalPlatforms/creudocs'
 
@@ -28,6 +29,12 @@ const USAGE_SNIPPET = `import { Button } from '@crystalplatforms/creu'
  * pod motyw (logoDark/logoLight, klasy logo-theme-*) pobrane z repo creudocs.
  */
 export function Creu() {
+  // Meta per trasa (faza 10).
+  usePageMeta(
+    'Creu — Light Neumorphic React UI Library',
+    'Creu is a React component library in a light neumorphic style — 126 components, dark and light themes built in, zero runtime dependencies, open-source.',
+  )
+
   return (
     <ProductPageLayout
       logoDark="/images/logos/creu-logo-trans.png"

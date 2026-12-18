@@ -19,6 +19,7 @@ import {
 } from '@tabler/icons-react'
 import { Card, CardBody, CardHeader, Text } from '@crystalplatforms/creu'
 import { ProductPageLayout, ProductSection } from '../components/products/ProductPageLayout'
+import { usePageMeta } from '../hooks/usePageMeta'
 
 // Pozycja na liście (Free / SizePass / Privacy) — ikona + jeden wiersz tekstu.
 function CheckItem({ children }: { children: string }) {
@@ -60,6 +61,12 @@ function FeatureRow({
  * akcji po prawej, sekcje z lewymi nagłówkami.
  */
 export function Exsize() {
+  // Meta per trasa (faza 10).
+  usePageMeta(
+    'ExSize — Gamified Family Chore Tracker',
+    'ExSize turns chores into a game — parents assign tasks, kids earn ExBucks, shop for avatar items and climb the family leaderboards in this installable PWA.',
+  )
+
   return (
     <ProductPageLayout
       logoDark="/images/logos/exsize-icon.png"

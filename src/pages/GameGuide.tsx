@@ -10,6 +10,7 @@ import {
 } from '@tabler/icons-react'
 import { Card, CardBody, CardHeader, Heading, Kbd, Note, Text } from '@crystalplatforms/creu'
 import { ProductPageLayout, ProductSection } from '../components/products/ProductPageLayout'
+import { usePageMeta } from '../hooks/usePageMeta'
 
 // Blok „Mechanics" — karta z tytułem i opisem (dawne kolorowe kafle → neutralna
 // karta bordered pod motyw; akcent zarezerwowany dla CTA, jak na innych stronach).
@@ -101,6 +102,12 @@ function HowToPlay({ children }: { children: ReactNode }) {
  * treść żyje na podstronach. Bez tagline — sama nazwa i przyciski.
  */
 export function GameGuide() {
+  // Meta per trasa (faza 10).
+  usePageMeta(
+    'Game Guide — Tips, Controls & Strategies',
+    "Learn to play every CrystalPlatforms game — controls, mechanics and practical tips for School's Out!, Coin Collector and Sprint'n Survive!, all in one place.",
+  )
+
   return (
     <ProductPageLayout
       icon={IconBook}
@@ -135,6 +142,22 @@ export function GameGuide() {
  * z kafelków na /products, nie jest wymyślony).
  */
 export function GameGuidePage({ game }: { game: 'schools-out' | 'coin-collector' | 'sprint-and-survive' }) {
+  // Meta per trasa (faza 10) — unikalny tytuł i opis dla każdej gry.
+  const guideTitles: Record<typeof game, string> = {
+    'schools-out': "School's Out! — How to Play & Win",
+    'coin-collector': 'Coin Collector — How to Play & Win',
+    'sprint-and-survive': "Sprint'n Survive! — How to Play & Win",
+  }
+  const guideDescriptions: Record<typeof game, string> = {
+    'schools-out':
+      "Controls, mechanics and practical tips for School's Out! — learn how to play, score points and beat your high score in this arcade game by CrystalPlatforms.",
+    'coin-collector':
+      'Controls, mechanics and practical tips for Coin Collector — learn how to play, score points and beat your high score in this arcade game by CrystalPlatforms.',
+    'sprint-and-survive':
+      "Controls, mechanics and practical tips for Sprint'n Survive! — learn how to play, score points and beat your high score in this arcade game by CrystalPlatforms.",
+  }
+  usePageMeta(guideTitles[game], guideDescriptions[game])
+
   if (game === 'schools-out') {
     return (
       <ProductPageLayout

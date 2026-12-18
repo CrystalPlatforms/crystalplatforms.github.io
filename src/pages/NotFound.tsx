@@ -1,24 +1,40 @@
 import { Link } from 'react-router'
-import { cn } from '../utils/helpers'
-import { gameButton, pixelBorder } from '../utils/game-effects'
+import { usePageMeta } from '../hooks/usePageMeta'
 import './NotFound.css'
 
+// Przyciski 404 — standard creu-button, wysokość 48px (cele dotykowe ≥ 44 px,
+// WCAG 2.2 AA); na telefonie jeden pod drugim na pełnej szerokości, od sm
+// obok siebie. Akcent tylko na „Back to Home", „Refresh" drugorzędny —
+// jak przyciski akcji na pozostałych stronach w Creu.
+const refreshButtonClass = 'creu-button creu-button--bordered h-12 w-full justify-center px-8 sm:w-auto'
+const homeButtonClass = 'creu-button creu-button--accent h-12 w-full justify-center px-8 sm:w-auto'
+
 /**
- * Strona 404. Renderuje ją trasa catch-all (path="*" w App.tsx), więc ma
- * nagłówek i stopkę jak każda inna podstrona.
+ * Strona 404 (faza 9 — issue #106; korekty ownera 2026-12-18). Animowana
+ * buźka zostaje w oryginale (kreski rysują się kolorem motywu przez
+ * currentColor); tło i przyciski przechodzą na Creu — strona dziedziczy
+ * tło/tekst z powłoki aplikacji (bg-creu-bg/text-creu-fg), przyciski to
+ * standard creu-button.
  *
- * Zły adres bez hasha (np. crystal-studio.dev/nie-ma) obsługuje GitHub Pages:
- * serwuje wtedy public/404.html, który przenosi tutaj, na /#/404.
+ * Renderuje ją trasa catch-all (path="*" w App.tsx), więc ma nagłówek i stopkę
+ * jak każda inna podstrona. Zły adres bez hasha (np. crystal-studio.dev/nie-ma)
+ * obsługuje GitHub Pages: serwuje wtedy public/404.html, który przenosi tutaj,
+ * na /#/404.
  */
 export function NotFound() {
+  // Meta per trasa (faza 10 — issue #107) zamiast inline <title>.
+  usePageMeta(
+    'Page not found',
+    "The page you're looking for doesn't exist or has been moved — head back to CrystalPlatforms for our free browser games and open-source apps and tools.",
+  )
+
   return (
     <main className="flex-grow flex flex-col items-center justify-center px-4 py-8">
-      {/* React 19 sam przenosi <title> do <head>; po wyjściu ze strony wraca tytuł z index.html. */}
-      <title>Page not found | CrystalPlatforms</title>
       <h1 className="sr-only">Page not found</h1>
 
-      {/* Buźka jest dekoracją: czytnik ekranu dostaje sam nagłówek. */}
-      <div className="not-found-face text-indigo-200" aria-hidden="true">
+      {/* Buźka jest dekoracją: czytnik ekranu dostaje sam nagłówek. Kolor kropek
+          (currentColor) pod motyw — token creu-fg-muted zamiast starego indigo. */}
+      <div className="not-found-face text-creu-fg-muted" aria-hidden="true">
         {/* From Uiverse.io by preet_7613 */}
         <svg className="face" viewBox="0 0 320 380" focusable="false">
           <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="25">
@@ -41,32 +57,11 @@ export function NotFound() {
         </svg>
       </div>
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
-        <button
-          type="button"
-          onClick={() => window.location.reload()}
-          className={cn(
-            "w-full sm:w-auto flex items-center justify-center px-8 py-3 text-base font-medium touch-manipulation",
-            "border border-indigo-400/40 bg-indigo-500/5",
-            "text-indigo-200 hover:text-white hover:bg-indigo-500/15",
-            "rounded-lg transition-[color,background-color]",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900"
-          )}
-        >
+      <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:gap-4">
+        <button type="button" onClick={() => window.location.reload()} className={refreshButtonClass}>
           Refresh
         </button>
-        <Link
-          to="/"
-          className={cn(
-            "w-full sm:w-auto flex items-center justify-center px-8 py-3 text-base font-medium touch-manipulation",
-            "bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500",
-            "text-white rounded-lg",
-            pixelBorder,
-            gameButton,
-            "hover:from-indigo-600 hover:via-purple-600 hover:to-pink-600",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900"
-          )}
-        >
+        <Link to="/" className={homeButtonClass}>
           Back to Home
         </Link>
       </div>

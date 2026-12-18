@@ -4,7 +4,34 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Opis domyślny — hook usePageMeta (src/hooks/usePageMeta.ts) nadpisuje go per trasa. -->
+    <meta
+      name="description"
+      content="CrystalPlatforms builds free browser games and open-source apps — play arcade hits like School's Out!, explore tools like umux, and follow an indie studio."
+    />
     <title>CrystalPlatforms</title>
+    <!-- OG / Twitter (faza 11 redesignu — issue #108). Wartości globalne, spójne
+         z domyślnymi meta z usePageMeta (src/hooks/usePageMeta.ts); og:image na
+         absolutnym URL-u naszej domeny, cover 1200x630 (public/images/og-cover.png). -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CrystalPlatforms" />
+    <meta property="og:title" content="CrystalPlatforms — Free Browser Games & Open-Source Apps" />
+    <meta
+      property="og:description"
+      content="CrystalPlatforms builds free browser games and open-source apps — play arcade hits like School's Out!, explore tools like umux, and follow an indie studio."
+    />
+    <meta property="og:url" content="https://crystal-studio.dev/" />
+    <meta property="og:image" content="https://crystal-studio.dev/images/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="CrystalPlatforms — free browser games and open-source apps" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CrystalPlatforms — Free Browser Games & Open-Source Apps" />
+    <meta
+      name="twitter:description"
+      content="CrystalPlatforms builds free browser games and open-source apps — play arcade hits like School's Out!, explore tools like umux, and follow an indie studio."
+    />
+    <meta name="twitter:image" content="https://crystal-studio.dev/images/og-cover.png" />
     <script>
       // Creu theme bootstrap — applies the theme BEFORE first paint (no FOUC).
       // Mirrors useCreuTheme storage logic: stored "light" | "dark" win,

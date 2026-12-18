@@ -16,9 +16,9 @@ status i wnioski. Decyzje trwałe i granice faz pochodzą z PRD #97.
 | 6 | GoodBuy + FAQ (strona główna) | Restylizacja | Zaimplementowana (issue #101) — czeka na akceptację screenshotów HITL |
 | 7 | Podstrony produktowe (8) | Podejście hybrydowe, decyzja o wspólnym layoucie przy 3+ zbiegłych | Zaimplementowana (issues #102, #103, #105) — #105 domyka GameGuide + Creu + kafelek Creu; czeka na akceptację screenshotów HITL |
 | 8 | Strony informacyjne | About, Contact, FAQ, Privacy, Terms, Products, NotFound | Zaimplementowana częściowo (issue #104): Products, About, Contact, FAQ; Privacy/Terms/NotFound/przekierowania bez zmian (faza 9) — czeka na akceptację screenshotów HITL |
-| 9 | Gry | PlayGame/GamePlayer — szata bez zmian logicznych | Do zrobienia |
-| 10 | Hook meta stron | Per-page `<title>` + meta description | Do zrobienia |
-| 11 | OG/SEO | Globalne tagi OG/Twitter w index.html, obraz OG 1200×630 | Do zrobienia |
+| 9 | Gry | PlayGame/GamePlayer — szata bez zmian logicznych | Zaimplementowana (issue #106) — NotFound po korekcie ownera: powrót do wersji z buźką (2026-12-18); czeka na akceptację screenshotów HITL |
+| 10 | Hook meta stron | Per-page `<title>` + meta description | Zaimplementowana (issue #107) — czeka na przegląd tekstów meta HITL |
+| 11 | OG/SEO | Globalne tagi OG/Twitter w index.html, obraz OG 1200×630 | Zaimplementowana (issue #108) — czeka na akceptację covera HITL |
 | 12 | Cleanup + guard | Usunięcie helperów neonowych, keyframes, guard test | Do zrobienia |
 
 ## Pomiary wydajności — Before/After
@@ -26,20 +26,22 @@ status i wnioski. Decyzje trwałe i granice faz pochodzą z PRD #97.
 Metodologia: Lighthouse mobile (domyślny throttling), pojedynczy przebieg,
 `yarn preview` na localhost, Chrome for Testing 159.0.8154.59. Data: 2026-12-14.
 „Before" = stan sprzed faz 1–2 (commit 316bf68), „After" = fundament + pilot.
+Kolumna „Po fazie 11" (2026-12-18): wagi plików z `yarn build`; wiersze
+Lighthouse wymagają przeglądarki (Chrome for Testing) — do pomiaru HITL.
 
-| Metryka | Before | After | Budżet | Ocena |
-|---|---|---|---|---|
-| Lighthouse mobile (performance) | **90** | **98** | ≥ 90 | ✅ |
-| First Contentful Paint | 0,8 s | 1,7 s | — | — |
-| Largest Contentful Paint | 2,4 s | 1,7 s | — | ✅ |
-| Total Blocking Time | 330 ms | 130 ms | — | ✅ (mniej animacji) |
-| Cumulative Layout Shift | 0 | 0 | ≤ 0,1 | ✅ |
-| Speed Index | 0,9 s | 1,7 s | — | — |
-| Initial JS | 452,67 kB / **112,95 kB gzip** | 465,04 kB / **117,49 kB gzip** | ≤ 200 kB gzip | ✅ |
-| CSS | 46,58 kB / 7,94 kB gzip | 287,68 kB / 36,37 kB gzip (creu.css) | — | ✅ (gzip niski) |
-| Fonty | 0 (systemowe) | ABeeZee: 2× woff2 (36,1 kB) + 2× woff fallback (30,5 kB), self-hosted | ≤ 3 woff2, ≤ 200 kB | ✅ |
-| content.json | 19,3 kB / 5,3 kB gzip | bez zmian | — | ✅ |
-| Waga dist/ | ~2,0 MB | ~2,5 MB (creu.css + fonty) | — | — |
+| Metryka | Before | After | Po fazie 11 | Budżet | Ocena |
+|---|---|---|---|---|---|
+| Lighthouse mobile (performance) | **90** | **98** | do pomiaru (HITL) | ≥ 90 | ✅ |
+| First Contentful Paint | 0,8 s | 1,7 s | do pomiaru (HITL) | — | — |
+| Largest Contentful Paint | 2,4 s | 1,7 s | do pomiaru (HITL) | — | ✅ |
+| Total Blocking Time | 330 ms | 130 ms | do pomiaru (HITL) | — | ✅ (mniej animacji) |
+| Cumulative Layout Shift | 0 | 0 | do pomiaru (HITL) | ≤ 0,1 | ✅ |
+| Speed Index | 0,9 s | 1,7 s | do pomiaru (HITL) | — | — |
+| Initial JS | 452,67 kB / **112,95 kB gzip** | 465,04 kB / **117,49 kB gzip** | 414,22 kB / **118,62 kB gzip** | ≤ 200 kB gzip | ✅ |
+| CSS | 46,58 kB / 7,94 kB gzip | 287,68 kB / 36,37 kB gzip (creu.css) | 263,41 kB / 33,44 kB gzip | — | ✅ (gzip niski) |
+| Fonty | 0 (systemowe) | ABeeZee: 2× woff2 (36,1 kB) + 2× woff fallback (30,5 kB), self-hosted | bez zmian | ≤ 3 woff2, ≤ 200 kB | ✅ |
+| content.json | 19,3 kB / 5,3 kB gzip | bez zmian | bez zmian | — | ✅ |
+| Waga dist/ | ~2,0 MB | ~2,5 MB (creu.css + fonty) | ~3,4 MB (+ og-cover.png 63,6 kB) | — | — |
 
 Uwagi:
 - Initial JS +12,6 kB gzip po dodaniu komponentów Creu do bundla — daleko od budżetu.
@@ -72,7 +74,48 @@ Uwagi:
   `crs-banner-trans.png` / `crs-banner-light-trans.png` w public/images,
   przełączane klasami `logo-theme-*`; obraz dekoracyjny (nazwę czyta h1).
 
+## Wnioski z faz 9–11 (issues #106, #107, #108, 2026-12-18)
+
+- **Faza 9 — gry i polityki (#106):** Privacy i Terms na rytmie arkusza
+  (`ProductSection` 01…09 / 01…11 — numer sekcji przeniesiony do dekoracyjnego
+  indeksu), treść polityk 1:1 (w tym dynamiczna data „Last updated" bez zmian);
+  treść czytelniejsza na `max-w-3xl`. **NotFound — dwie korekty ownera
+  (2026-12-18, w przeglądzie HITL):** wersja na `EmptyState` odrzucona jako
+  brzydka, powrót do animowanej buźki; w drugiej rundzie owner ustalił
+  kompromis — buźka z animacją zostaje w oryginale (kreski `currentColor`
+  podmotyw, `text-creu-fg-muted` zamiast starego indigo), a tło i przyciski
+  przechodzą na Creu (strona dziedziczy bg/text z powłoki; „Refresh" bordered,
+  „Back to Home" accent, h-12, na telefonie kolumna na pełną szerokość).
+  Konsekwencja dla fazy 12: po tej zmianie 404 nie importuje już
+  `game-effects` — plik `src/utils/game-effects.ts` nie ma użyć i może pójść
+  do cleanupu razem z keyframes. PlayGame — stan „nie znaleziono gry"
+  na `EmptyState` (wariant destructive, teksty 1:1); GamePlayer — `Loader` z
+  Creu na stan ładowania i tło `bg-creu-bg` pod motyw; logika iframe 1:1.
+  Przyciski 404/PlayGame na h-12 (48 px — cele dotykowe ≥ 44 px, WCAG 2.2 AA).
+- **Faza 10 — hook meta (#107):** `usePageMeta(topic, description)` w
+  `src/hooks/usePageMeta.ts` — konwencja tytułów „<temat> | CrystalPlatforms"
+  (nazwa marki po rebrandzie 2026-12-14, nie „Crystal Studio" z treści issue —
+  do potwierdzenia w przeglądzie HITL). Tytuły 50–60 znaków i opisy 150–160
+  znaków dla wszystkich tras treściowych (404 krótszy, świadomie). Hook podpięty
+  na wszystkich stronach, w tym dynamicznie (PlayGame i GameGuidePage per gra —
+  póty dane gry nie doładowały, obowiązują wartości domyślne). Zero wycieków
+  między trasami: cleanup przywraca stan z index.html. Domyślny opis dołączony
+  statycznie w index.html (meta description).
+- **Faza 11 — OG (#108):** globalne tagi OG/Twitter w index.html
+  (og:title/description/url/image + wymiary + twitter:card
+  summary_large_image), og:image = absolutny URL
+  https://crystal-studio.dev/images/og-cover.png. Cover 1200×630, 63,6 kB
+  (limit 1 MB) wygenerowany skryptem System.Drawing w stylu Creu (tło #121212,
+  logo „Crystal.", wordmark CrystalPlatforms, akcent #2bc585); skrypt w
+  `scripts-tmp/og-cover.ps1` (folder do usunięcia po akceptacji).
+  Walidatory społecznościowe wymagają wdrożenia na produkcję — nota dla ownera
+  po pushu. Pomiary Lighthouse „Po fazie 11" do wykonania przez ownera
+  (w sesji brak Chrome for Testing); wagi plików z builda wpisane w tabelę.
+  **Cover do akceptacji HITL PRZED commitem.**
+
 ## Wnioski z faz 1–2
+
+
 
 - **Decyzje ownera (2026-12-15, po fazach 3–6 / issues #100–#101):** StickyBar
   usunięty całkowicie (komponent, dane, typy, testy) zamiast migracji;

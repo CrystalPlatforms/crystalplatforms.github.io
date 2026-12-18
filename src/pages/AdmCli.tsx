@@ -16,6 +16,7 @@ import {
 } from '@tabler/icons-react'
 import { Card, CardBody, CardHeader, CodeBlock, Snippet, Text } from '@crystalplatforms/creu'
 import { ProductPageLayout, ProductSection } from '../components/products/ProductPageLayout'
+import { usePageMeta } from '../hooks/usePageMeta'
 
 // Wiersz „ikona + tytuł + opis" — lista na tle sekcji, bez karty-karty.
 function FeatureRow({
@@ -46,6 +47,12 @@ function FeatureRow({
  * Ikona w nagłówku to nowy element szkieletu — do akceptacji HITL.
  */
 export function AdmCli() {
+  // Meta per trasa (faza 10).
+  usePageMeta(
+    'ADM-CLI — AI Assistant for Your Terminal',
+    'ADM-CLI is a developer-focused CLI tool that automates environment setup and brings an AI-powered daily assistant into your development workflow every day.',
+  )
+
   return (
     <ProductPageLayout
       logoDark="/images/logos/adm-icon.png"

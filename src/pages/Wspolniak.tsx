@@ -14,6 +14,7 @@ import {
 } from '@tabler/icons-react'
 import { Badge, Card, CardBody, CardHeader, Text } from '@crystalplatforms/creu'
 import { ProductPageLayout, ProductSection } from '../components/products/ProductPageLayout'
+import { usePageMeta } from '../hooks/usePageMeta'
 
 // Pozycja na liście — ikona + jeden wiersz tekstu.
 function CheckItem({ children }: { children: string }) {
@@ -41,6 +42,12 @@ const tags = [
  * Do akceptacji HITL.
  */
 export function Wspolniak() {
+  // Meta per trasa (faza 10).
+  usePageMeta(
+    'Wspolniak — Private Family Social App',
+    'Wspolniak is a private, invite-only family social app in Polish — photo feed, albums, calendar reminders and real-time chat, self-hosted on your Workers.',
+  )
+
   return (
     <ProductPageLayout
       // Uwaga na nazwy plików: w „…light-trans.webp" znak jest BIAŁY (mierzone

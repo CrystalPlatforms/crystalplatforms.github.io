@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { IconLoader2 } from '@tabler/icons-react'
+import { Loader } from '@crystalplatforms/creu'
 import type { Game } from '../../types/content'
 
 /**
@@ -14,10 +14,10 @@ export function GamePlayer({ game }: { game: Game }) {
   const [loaded, setLoaded] = useState(false)
 
   return (
-    <div className="fixed inset-0 bg-gray-950">
+    <div className="fixed inset-0 bg-creu-bg">
       {!loaded && (
         <div className="absolute inset-0 flex items-center justify-center">
-          <IconLoader2 aria-hidden="true" className="h-12 w-12 text-indigo-400 animate-spin" />
+          <Loader size="lg" aria-label="Loading game" />
         </div>
       )}
       <iframe

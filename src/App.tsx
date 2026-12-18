@@ -4,6 +4,7 @@ import { ScrollToTop } from './components/layout/ScrollToTop'
 import { ContentSkeleton } from './components/layout/ContentSkeleton'
 import { ContentError } from './components/layout/ContentError'
 import { useContentStatus } from './hooks/useContentData'
+import { usePageMeta } from './hooks/usePageMeta'
 import { HeroSection } from './components/home/HeroSection'
 import { FeaturesSection } from './components/home/FeaturesSection'
 import { ProductsShowcase } from './components/home/ProductsShowcase'
@@ -27,6 +28,8 @@ import { Contact } from './pages/Contact'
 import { NotFound } from './pages/NotFound'
 
 function HomePage() {
+  // Meta strony głównej (faza 10); opis — domyślny z usePageMeta.
+  usePageMeta('Free Browser Games & Open-Source Apps')
   return (
     <>
       <main className="flex-grow">

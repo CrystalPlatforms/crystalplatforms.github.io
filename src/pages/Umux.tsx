@@ -21,6 +21,7 @@ import {
 } from '@tabler/icons-react'
 import { Card, CardBody, CardHeader, Heading, Text } from '@crystalplatforms/creu'
 import { ProductPageLayout, ProductSection } from '../components/products/ProductPageLayout'
+import { usePageMeta } from '../hooks/usePageMeta'
 
 const REPO = 'https://github.com/CrystalPlatforms/umux'
 
@@ -53,6 +54,12 @@ function FeatureRow({
  * do GitHub Releases (najnowszy release), przycisk GitHub do repozytorium.
  */
 export function Umux() {
+  // Meta per trasa (faza 10).
+  usePageMeta(
+    'umux — Terminal Workspace Manager',
+    'umux is an open-source terminal workspace manager with persistent sessions, tabs and split panels, SSH, agent status and notifications when tasks finish.',
+  )
+
   return (
     <ProductPageLayout
       logoDark="/images/logos/umux-icon-trans.png"

@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { IconAppWindow, IconBrandGithub, IconExternalLink, IconWorld } from '@tabler/icons-react'
 import { Card, CardBody, CardFooter, CardHeader, CardMedia, Container, Heading } from '@crystalplatforms/creu'
 import { ProductSection } from '../components/products/ProductPageLayout'
+import { usePageMeta } from '../hooks/usePageMeta'
 
 type Product = {
   title: string
@@ -175,6 +176,12 @@ function ProductCard({ product }: { product: Product }) {
  * More; gry → Play Now). Sekcje Apps/Games w arkuszowym rytmie ProductSection.
  */
 export function Products() {
+  // Meta per trasa (faza 10).
+  usePageMeta(
+    'Our Products — Games, Apps & Tools',
+    'Browse every CrystalPlatforms product: free browser games you can play instantly and open-source apps and developer tools you can self-host on your machine.',
+  )
+
   return (
     <main className="flex-grow">
       <Container maxWidth="lg" padding="lg">
